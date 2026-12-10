@@ -295,6 +295,48 @@ document.getElementById("logout")
   }
 });
 </script>
+  
+<section class="profile-section">
+  <h2>My Profile</h2>
+  <form id="profileForm">
+    <label for="profileName">Your Name</label>
+    <input type="text" id="profileName" placeholder="Enter your name">
+
+    <label for="profileBio">About You</label>
+    <textarea id="profileBio" placeholder="Write a short introduction"></textarea>
+
+    <button type="submit">Save Profile</button>
+    <p id="profileMessage"></p>
+  </form>
+</section>
+
+<style>
+.profile-section {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 24px;
+  background: #202020;
+  color: white;
+  border-radius: 12px;
+}
+.profile-section input,
+.profile-section textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 10px 0 18px;
+  padding: 12px;
+  border-radius: 6px;
+}
+.profile-section button {
+  padding: 12px 22px;
+  background: #d99b32;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+  
 
 </body>
 </html>
