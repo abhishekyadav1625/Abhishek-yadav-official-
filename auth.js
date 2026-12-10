@@ -14,8 +14,7 @@ const firebaseConfig = {
   projectId: "abhishek-yadav-platform",
   storageBucket: "abhishek-yadav-platform.firebasestorage.app",
   messagingSenderId: "946560964126",
-  appId: "1:946560964126:web:789fe9466a59f17c75400f",
-  measurementId: "G-XEG1MLXTJS"
+  appId: "1:946560964126:web:789fe9466a59f17c75400f"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -29,12 +28,14 @@ function showMessage(message) {
 
 document.getElementById("registerForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
 
   try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    showMessage("Account created successfully!");
+    await createUserWithEmailAndPassword(
+      auth,
+      document.getElementById("registerEmail").value.trim(),
+      document.getElementById("registerPassword").value
+    );
+    showMessage("Account created! Please log in.");
   } catch (error) {
     showMessage(error.message);
   }
@@ -42,24 +43,22 @@ document.getElementById("registerForm")?.addEventListener("submit", async (e) =>
 
 document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
 
   try {
-    await signInWithEmailAndPassword(auth, email, password);
-    showMessage("Login successful!");
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("loginEmail").value.trim(),
+      document.getElementById("loginPassword").value
+    );
+
+    window.location.href = "dashboard.html";
   } catch (error) {
-    showMessage("Login failed. Please check your details.");
+    showMessage("Login failed. Check your email and password.");
   }
 });
 
 document.getElementById("logoutButton")?.addEventListener("click", async () => {
   await signOut(auth);
-  showMessage("You have logged out.");
+  showMessage("Logged out successfully.");
 });
 
-onAuthStateChanged(auth, (user) => {
-  const logout = document.getElementById("logoutButton");
-  if (logout) logout.hidden = !user;
-  if (user) showMessage("Logged in: " + user.email);
-});
