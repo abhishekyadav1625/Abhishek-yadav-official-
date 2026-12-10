@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard | Abhishek Yadav</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: #f4f7fb;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 7%;
+  background: #0b1a2b;
+  border-bottom: 1px solid #26384b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #75baff;
+}
+
+header a {
+  color: #b9c9dc;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 45px auto;
+  padding: 20px;
+}
+
+.welcome {
+  margin-bottom: 30px;
+}
+
+.welcome small {
+  color: #75baff;
+  letter-spacing: 3px;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.welcome p {
+  color: #a9b8ca;
+}
+
+.profile {
+  background: #10243a;
+  border: 1px solid #29415b;
+  padding: 28px;
+  border-radius: 15px;
+  margin-bottom: 28px;
+}
+
+.profile h2 {
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  background: #07111f;
+  border: 1px solid #40546b;
+  border-radius: 7px;
+  color: white;
+}
+
+button {
+  background: #75baff;
+  color: #07111f;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #10243a;
+  border: 1px solid #29415b;
+  border-radius: 13px;
+  padding: 25px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: #8dc6ff;
+}
+
+.card p {
+  color: #a9b8ca;
+  line-height: 1.6;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 17px;
+  color: #75baff;
+  text-decoration: none;
+}
+
+#status {
+  margin-top: 15px;
+  color: #8dc6ff;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8293a8;
+  border-top: 1px solid #26384b;
+  margin-top: 50px;
+}
+
+@media(max-width:600px) {
+  .welcome h1 { font-size: 25px; }
+  header { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AY<span>.</span> ABHISHEK YADAV</div>
+  <a href="index.html">Back to Website</a>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <small>MY PERSONAL SPACE / DASHBOARD</small>
+    <h1>Welcome, <span id="userName">User</span>!</h1>
+    <p>Your ideas, your voice, your community.</p>
+  </section>
+
+  <section class="profile">
+    <h2>My Profile</h2>
+    <p>Email: <strong id="userEmail">Loading...</strong></p>
+
+    <label for="displayName">Your Display Name</label>
+    <input
+      type="text"
+      id="displayName"
+      placeholder="Enter your name"
+    >
+
+    <button id="saveProfile">Save Profile</button>
+    <p id="status" aria-live="polite"></p>
+  </section>
+
+  <section class="cards">
+
+    <div class="card">
+      <h3>My Articles</h3>
+      <p>Explore the articles and ideas published on this platform.</p>
+      <a href="index.html#media">Explore Articles →</a>
+    </div>
+
+    <div class="card">
+      <h3>Community</h3>
+      <p>Discover the community section and join discussions.</p>
+      <a href="index.html#community">Visit Community →</a>
+    </div>
+
+    <div class="card">
+      <h3>My Book</h3>
+      <p>Discover the book Yuva Josh and its message.</p>
+      <a href="index.html#book">Explore My Book →</a>
+    </div>
+
+    <div class="card">
+      <h3>My Account</h3>
+      <p>Manage your profile and account access.</p>
+      <button id="logout">Logout</button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Abhishek Yadav. All rights reserved.
+</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  updateProfile,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDolF__Pg5hKMUk8bqkilt37OWocEuyD2g",
+  authDomain: "abhishek-yadav-platform.firebaseapp.com",
+  projectId: "abhishek-yadav-platform",
+  storageBucket: "abhishek-yadav-platform.firebasestorage.app",
+  messagingSenderId: "946560964126",
+  appId: "1:946560964126:web:789fe9466a59f17c75400f",
+  measurementId: "G-XEG1MLXTJS"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const userName = document.getElementById("userName");
+const userEmail = document.getElementById("userEmail");
+const displayName = document.getElementById("displayName");
+const status = document.getElementById("status");
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    userName.textContent =
+      user.displayName || "Member";
+
+    userEmail.textContent = user.email || "";
+
+    displayName.value = user.displayName || "";
+  } else {
+    window.location.replace("index.html#account");
+  }
+});
+
+document.getElementById("saveProfile")
+.addEventListener("click", async () => {
+  const user = auth.currentUser;
+  const name = displayName.value.trim();
+
+  if (!user) return;
+
+  if (!name) {
+    status.textContent = "Please enter your name.";
+    return;
+  }
+
+  try {
+    await updateProfile(user, {
+      displayName: name
+    });
+
+    userName.textContent = name;
+    status.textContent = "Profile updated successfully!";
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
+
+document.getElementById("logout")
+.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    window.location.replace("index.html");
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
+</script>
+
+</body>
+</html>
