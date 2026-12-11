@@ -107,6 +107,8 @@ function speakIshi(text) {
   if (hindiVoice) {
     speech.voice = hindiVoice;
   }
+ speech.volume = 1;
+speech.lang = "hi-IN";
 
   window.speechSynthesis.speak(speech);
 }
