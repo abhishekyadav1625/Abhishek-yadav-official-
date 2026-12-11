@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishi AI | AY Media</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#07111f;color:#eef5ff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:20px;border-bottom:1px solid #20334b;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-size:25px;font-weight:bold;color:#a9d8ff}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:#819bb7}
+.status{font-size:12px;color:#80d9b0}
+main{
+ max-width:760px;margin:auto;padding:25px 18px;
+ display:flex;flex-direction:column;min-height:80vh;
+}
+.welcome{text-align:center;margin:35px 0}
+.avatar{
+ width:90px;height:90px;border-radius:30px;
+ margin:auto;background:linear-gradient(140deg,#174b7d,#10243e);
+ display:grid;place-items:center;font-size:38px;
+ box-shadow:0 0 35px #174b7d66;
+}
+h1{margin-bottom:5px;font-size:32px}
+.sub{color:#91aac6;font-size:14px}
+#messages{flex:1;display:flex;flex-direction:column;gap:14px}
+.msg{
+ max-width:85%;padding:13px 16px;border-radius:17px;
+ line-height:1.5;white-space:pre-wrap;
+}
+.user{align-self:flex-end;background:#174b7d}
+.ishi{align-self:flex-start;background:#14263c;border:1px solid #263d57}
+.input-area{
+ display:flex;gap:8px;background:#102036;
+ border:1px solid #2a4564;border-radius:18px;padding:9px;
+}
+input{
+ flex:1;min-width:0;background:transparent;border:0;
+ outline:0;color:white;font-size:15px;padding:9px;
+}
+button{
+ border:0;border-radius:13px;padding:12px 15px;
+ background:#2675b9;color:white;font-weight:bold;
+}
+button:active{opacity:.7}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.tools button{background:#172c44}
+footer{text-align:center;color:#7189a4;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">ISHI AI<small>POWERED BY AY MEDIA</small></div>
+ <div class="status">● Interface ready</div>
+</header>
+<main>
+ <section class="welcome">
+  <div class="avatar">✦</div>
+  <h1>नमस्कार! मैं Ishi हूँ।</h1>
+  <div class="sub">Your intelligent AI assistant</div>
+  <p class="sub">आप हिंदी या English में बात कर सकते हैं।</p>
+ </section>
+
+ <section id="messages">
+  <div class="msg ishi">नमस्कार! आज मैं आपकी क्या सहायता कर सकती हूँ?</div>
+ </section>
+
+ <section>
+  <div class="input-area">
+   <input id="prompt" placeholder="Ishi से कुछ पूछिए..." autocomplete="off">
+   <button onclick="sendMessage()">Send</button>
+  </div>
+  <div class="tools">
+   <button onclick="startVoice()">🎙 Speak</button>
+   <button onclick="stopVoice()">■ Stop</button>
+  </div>
+ </section>
+ <footer>AY MEDIA © 2026 · ISHI AI</footer>
+</main>
+
+<script>
+const input=document.getElementById("prompt");
+const messages=document.getElementById("messages");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ div.scrollIntoView({behavior:"smooth"});
+}
+
+function sendMessage(){
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ input.value="";
+ addMessage("Ishi का AI engine अभी connect नहीं हुआ है। जल्द ही मैं आपसे बातचीत कर सकूँगी।","ishi");
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+let recognition;
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("Voice recognition इस browser में उपलब्ध नहीं है।");return;}
+ recognition=new SR();
+ recognition.lang="hi-IN";
+ recognition.onresult=e=>{
+  input.value=e.results[0][0].transcript;
+ };
+ recognition.start();
+}
+function stopVoice(){
+ if(recognition)recognition.stop();
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
