@@ -1,13 +1,14 @@
+
 {
   "name": "Yuva Josh",
   "short_name": "Yuva Josh",
-  "description": "युवा भारत की आवाज़",
-  "start_url": "./",
+  "description": "A digital platform for young voices, ideas and knowledge.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101010",
-  "theme_color": "#101010",
   "orientation": "portrait",
+  "background_color": "#07111f",
+  "theme_color": "#101010",
   "icons": [
     {
       "src": "./icon-192.png",
