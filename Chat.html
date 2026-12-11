@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Yuva Josh Community Chat</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#0b1a2b;display:flex;justify-content:space-between}
+a{color:#75baff;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:15px}
+.panel{background:#10243a;padding:18px;border-radius:12px}
+.tabs{display:flex;gap:10px;margin:20px 0}
+button{padding:12px 18px;border:0;border-radius:7px;background:#75baff;color:#07111f;font-weight:bold}
+input{padding:13px;border:1px solid #40546b;border-radius:7px;background:#07111f;color:white;min-width:0}
+.messages{height:350px;overflow:auto;background:#07111f;padding:12px;margin:15px 0;border-radius:8px}
+.msg{padding:10px;background:#17476a;border-radius:8px;margin:8px 0;overflow-wrap:anywhere}
+.msg small{display:block;color:#b7d8f4;margin-bottom:5px}
+form{display:flex;gap:8px}
+form input{flex:1;width:100%}
+.hidden{display:none}
+#status{color:#9bd1ff}
+.notice{color:#f2d89b;background:#211d12;padding:12px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<strong>AY. YUVA JOSH</strong>
+<nav><a href="dashboard.html">Dashboard</a> | <a href="index.html">Home</a></nav>
+</header>
+
+<main>
+<h1>Yuva Josh Community</h1>
+<p id="account">Account checking...</p>
+
+<p class="notice">
+अपना फोन नंबर, पता, पासवर्ड या निजी तस्वीरें साझा न करें।
+</p>
+
+<div class="tabs">
+<button id="groupTab">Common Group</button>
+<button id="privateTab">Private Chat</button>
+</div>
+
+<section class="panel" id="groupPanel">
+<h2>Yuva Josh Common Group</h2>
+<div class="messages" id="groupMessages">Loading...</div>
+<form id="groupForm">
+<input id="groupInput" maxlength="1000"
+placeholder="अपना संदेश लिखें..." required>
+<button>Send</button>
+</form>
+</section>
+
+<section class="panel hidden" id="privatePanel">
+<h2>Private One-to-One Chat</h2>
+<p>दूसरे सदस्य की Firebase User ID डालें।</p>
+<input id="recipientUid" placeholder="Member User ID">
+<button id="openPrivate">Open Chat</button>
+<p id="myUid"></p>
+
+<div class="messages" id="privateMessages">
+किसी सदस्य की ID डालकर Chat खोलें।
+</div>
+
+<form id="privateForm">
+<input id="privateInput" maxlength="1000"
+placeholder="निजी संदेश लिखें..." required disabled>
+<button disabled>Send</button>
+</form>
+</section>
+
+<p id="status"></p>
+<button id="logout">Logout</button>
+</main>
+
+<script type="module" src="chat.js"></script>
+</body>
+</html>
