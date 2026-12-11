@@ -178,7 +178,7 @@ $("openPrivate").onclick = async () => {
 
   if (stopPrivate) stopPrivate();
 
-  privateChatId = chatId;
+  privatechatId = chatId;
 
   $("privateInput").disabled = false;
   $("privateForm").querySelector("button").disabled = false;
@@ -207,7 +207,7 @@ $("privateForm").onsubmit = async e => {
 
  try {
   await addDoc(
-   collection(db, "chats", privateChatId, "messages"),
+   collection(db, "chats", privatechatId, "messages"),
    {
     senderId: user.uid,
     text: text,
