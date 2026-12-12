@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#07111f">
+<title>PGON | AY Media Racing Quiz</title>
+<style>
+:root{--bg:#07111f;--panel:#101e31;--gold:#f5b942;--muted:#a9b8cc;--line:#2c4059}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font-family:Arial, sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 16px;font-weight:700}
+#game{position:relative;width:100vw;height:100dvh;min-height:560px;background:linear-gradient(#142d4b,#07111f)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}
+.pill{background:#07111fe8;border:1px solid var(--line);padding:9px 12px;border-radius:12px;font-size:13px;box-shadow:0 4px 16px #0005}
+#brand{font-weight:900;letter-spacing:2px;color:var(--gold)}
+#controls{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px;pointer-events:none}
+.controlGroup{display:flex;gap:12px;pointer-events:auto}
+.ctrl{width:68px;height:60px;background:#10243bdc;color:white;border:1px solid #64809f;font-size:25px;touch-action:none}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#020812b8;backdrop-filter:blur(5px);z-index:5}
+.card{width:min(540px,100%);max-height:92%;overflow:auto;background:linear-gradient(145deg,#142842,#091626);border:1px solid #38516e;border-radius:22px;padding:22px;box-shadow:0 20px 60px #0009}
+h1,h2,p{margin-top:0}h1{font-size:34px;letter-spacing:2px;margin-bottom:4px}h2{font-size:22px;margin-bottom:10px}.sub{color:var(--muted);line-height:1.5}
+.gold{color:var(--gold)}.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.team{background:#0a1728;color:#fff;border:1px solid #405773;padding:14px 8px;min-height:72px}.team.selected{border:2px solid var(--gold);background:#25324a}
+.primary{background:var(--gold);color:#15100a;width:100%;margin-top:12px}.secondary{background:#203650;color:#fff}
+.option{display:block;width:100%;text-align:left;background:#0a192b;color:white;border:1px solid #38516e;margin:9px 0;padding:14px}
+.option:active,.option:hover{border-color:var(--gold)}
+#timerbar{height:9px;background:#31465e;border-radius:9px;overflow:hidden;margin:12px 0}
+#timerfill{height:100%;width:100%;background:var(--gold);transition:width .1s linear}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}
+#toast{position:absolute;top:23%;left:50%;transform:translateX(-50%);background:#07111fee;border:1px solid var(--gold);padding:12px 18px;border-radius:14px;z-index:3;text-align:center;display:none;max-width:90%}
+@media(max-width:480px){.card{padding:18px}h1{font-size:29px}.pill{font-size:11px;padding:8px}.ctrl{width:62px;height:56px}}
+</style>
+</head>
+<body>
+<div id="game">
+<canvas id="scene"></canvas>
+<div class="hud">
+ <div class="pill"><span id="brand">PGON</span> <span class="small">· AY MEDIA</span></div>
+ <div class="pill">LEVEL <b id="level">1</b>/5 · <span id="teamLabel">Choose team</span></div>
+ <div class="pill">POSITION <b id="position">—</b> · <b id="status">READY</b></div>
+</div>
+<div id="toast"></div>
+<div id="controls" class="hidden">
+ <div class="controlGroup"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div>
+ <div class="controlGroup"><button class="ctrl" id="brake">−</button><button class="ctrl" id="gas">▲</button></div>
+</div>
+<div id="overlay">
+ <div class="card" id="startCard">
+  <div class="small gold">AY MEDIA PRESENTS</div><h1>PGON</h1><h2>POLITICAL RACING QUIZ</h2>
+  <p class="sub">तीन टीमों की रेस। रास्ते में ज्ञान की चुनौती। सही जवाब देकर अगले Level में पहुँचो। हर प्रश्न के लिए 20 सेकंड।</p>
+  <b>अपनी टीम चुनें</b>
+  <div class="teams">
+   <button class="team selected" data-team="BJP">BJP<br><span class="small">Team</span></button>
+   <button class="team" data-team="SP">SP<br><span class="small">Team</span></button>
+   <button class="team" data-team="Congress">Congress<br><span class="small">Team</span></button>
+  </div>
+  <p class="small">आप अपनी कार चलाएँगे। बाकी दो टीमें AI opponents होंगी। यह एक शैक्षिक, काल्पनिक गेम है; किसी पार्टी का समर्थन नहीं करता।</p>
+  <button class="primary" id="start">START RACE</button>
+  <p class="small" style="margin:12px 0 0">Controls: ◀ ▶ से कार मोड़ें · ▲ से तेज़ करें · − से धीमा करें।</p>
+ </div>
+ <div class="card hidden" id="quizCard">
+  <div class="small gold">QUIZ CHECKPOINT · <span id="qLevel">LEVEL 1</span></div>
+  <h2 id="question">Question</h2>
+  <div id="timerbar"><div id="timerfill"></div></div>
+  <div style="display:flex;justify-content:space-between"><b class="gold" id="timerText">20s</b><span class="small">20 seconds</span></div>
+  <div id="answers"></div>
+  <p class="small">सही उत्तर देने पर अगला रेस Level खुलेगा। गलत उत्तर या समय समाप्त होने पर आपकी रेस समाप्त होगी।</p>
+ </div>
+ <div class="card hidden" id="endCard">
+  <div class="small gold">PGON · RACE REPORT</div><h2 id="endTitle">Race complete</h2>
+  <p id="endText" class="sub"></p><div id="standings"></div>
+  <button class="primary" id="again">RACE AGAIN</button>
+ </div>
+</div>
+</div>
+<script>
+(()=>{
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let W=0,H=0,selectedTeam='BJP',running=false,paused=false,gameOver=false;
+let lane=0,speed=0.48,progress=0,level=1,frame=0,last=0,questionTimer=20,timerHandle=null,quizOpen=false;
+let playerEliminated=false,aiTeams=[],answersCorrect=0;
+const teams=['BJP','SP','Congress'];
+const colors={BJP:'#f39b28',SP:'#2e9d76',Congress:'#477bd4'};
+const questions=[
+ {q:'भारतीय संविधान कब लागू हुआ?',o:['15 अगस्त 1947','26 जनवरी 1950','26 नवंबर 1949','2 अक्टूबर 1950'],a:1},
+ {q:'लोकसभा का सामान्य कार्यकाल कितना होता है?',o:['3 वर्ष','4 वर्ष','5 वर्ष','6 वर्ष'],a:2},
+ {q:'भारत में मतदान की न्यूनतम आयु क्या है?',o:['16 वर्ष','18 वर्ष','21 वर्ष','25 वर्ष'],a:1},
+ {q:'भारतीय संसद के दो सदन कौन-से हैं?',o:['लोकसभा और विधानसभा','लोकसभा और राज्यसभा','राज्यसभा और पंचायत','विधानसभा और परिषद'],a:1},
+ {q:'भारतीय संविधान का संरक्षक किसे माना जाता है?',o:['सर्वोच्च न्यायालय','निर्वाचन आयोग','वित्त आयोग','मंत्रिपरिषद'],a:0}
+];
+function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight}
+addEventListener('resize',resize);resize();
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
+function roadY(t){return H*.38+t*t*H*.78}
+function roadHalf(t){return W*(.035+t*.48)}
+function drawCar(x,y,scale,color,isPlayer=false){
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,8,25,9,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#111';ctx.fillRect(-23,-9,8,22);ctx.fillRect(15,-9,8,22);
+ poly([[-21,5],[-18,-12],[-12,-23],[12,-23],[19,-12],[22,5],[16,11],[-16,11]],color);
+ poly([[-12,-15],[-8,-22],[8,-22],[13,-15]],'#a9d8ec');
+ ctx.fillStyle='#fff';ctx.fillRect(-15,3,7,3);ctx.fillRect(8,3,7,3);
+ if(isPlayer){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(-24,-25,48,40)}
+ ctx.restore();
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#173958');sky.addColorStop(.55,'#8a9e9e');sky.addColorStop(1,'#172b37');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // distant city skyline
+ for(let i=0;i<15;i++){let x=i*W/13-20,hh=35+(i*37%75);ctx.fillStyle=i%2?'#29445a':'#38566a';ctx.fillRect(x,H*.38-hh,28,hh)}
+ // perspective road
+ poly([[W*.46,H*.38],[W*.54,H*.38],[W*1.12,H],[W*-.12,H]],'#343b43');
+ for(let side of [-1,1]){poly([[W*.46+side*W*.04,H*.38],[W*.46+side*W*.055,H*.38],[W*.5+side*W*.6,H],[W*.5+side*W*.64,H]],'#d6d4bd')}
+ for(let i=0;i<12;i++){let t=((i/12+(frame*.012)%1)%1),y=roadY(t),half=roadHalf(t),dash=3+t*15;ctx.fillStyle='#f5e7ad';ctx.fillRect(W/2-dash/2,y,dash,Math.max(2,t*22))}
+ // track side lights
+ for(let i=0;i<10;i++){let t=((i/10+(frame*.009)%1)%1),y=roadY(t),half=roadHalf(t);ctx.fillStyle='#f6bd4c';ctx.fillRect(W/2-half-8,y-5,4,Math.max(3,t*10));ctx.fillRect(W/2+half+4,y-5,4,Math.max(3,t*10))}
+ // AI rivals ahead
+ const rivalOffsets=[-.34,.34];
+ aiTeams.forEach((a,i)=>{if(!a.eliminated){let y=H*.57+Math.sin(frame*.03+i)*5;drawCar(W/2+rivalOffsets[i]*W*.45,y,0.7,colors[a.team],false)}});
+ drawCar(W/2+lane*W*.25,H*.82,1.25,colors[selectedTeam],true);
+ // player label
+ ctx.fillStyle='#fff';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(selectedTeam+' RACER',W/2+lane*W*.25,H*.82+42);
+ requestAnimationFrame(draw);
+}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1800)}
+function showCard(which){['startCard','quizCard','endCard'].forEach(id=>$(id).classList.toggle('hidden',id!==which));$('overlay').classList.remove('hidden')}
+function hideOverlay(){$('overlay').classList.add('hidden')}
+function updateHud(){$('level').textContent=Math.min(level,5);$('teamLabel').textContent=selectedTeam;$('status').textContent=quizOpen?'QUIZ':gameOver?'FINISHED':'RACING';}
+function startGame(){
+ aiTeams=teams.filter(t=>t!==selectedTeam).map((team,i)=>({team,eliminated:false,level:1,delay:Math.random()*2+1}));
+ lane=0;speed=.5;progress=0;level=1;frame=0;answersCorrect=0;gameOver=false;playerEliminated=false;running=true;quizOpen=false;
+ $('controls').classList.remove('hidden');$('position').textContent='3 TEAMS';updateHud();hideOverlay();last=performance.now();requestAnimationFrame(loop);
+}
+function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.05);last=now;frame++;
+ if(!quizOpen&&!gameOver){progress+=speed*dt;aiTeams.forEach(a=>{if(!a.eliminated){a.delay-=dt;if(a.delay<=0){if(Math.random()>.22){a.level++;a.delay=2.5+Math.random()*2;if(a.level>5)a.finished=true}else{a.eliminated=true}}}});
+  if(progress>=level*7.5){progress=0;openQuiz()}
+  const active=aiTeams.filter(a=>!a.eliminated&&!a.finished).length+(playerEliminated?0:1);$('position').textContent=active+' ACTIVE';
+ }
+ requestAnimationFrame(loop);
+}
+function openQuiz(){quizOpen=true;running=false;questionTimer=20;const q=questions[level-1];$('qLevel').textContent='LEVEL '+level;$('question').textContent=q.q;$('timerText').textContent='20s';$('timerfill').style.width='100%';
+ $('answers').innerHTML='';q.o.forEach((opt,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+opt;b.onclick=()=>submitAnswer(i);$('answers').appendChild(b)});
+ showCard('quizCard');updateHud();
+ clearInterval(timerHandle);timerHandle=setInterval(()=>{questionTimer--; $('timerText').textContent=questionTimer+'s';$('timerfill').style.width=(questionTimer/20*100)+'%';if(questionTimer<=5)$('timerfill').style.background='#ef6262';if(questionTimer<=0){clearInterval(timerHandle);eliminate('समय समाप्त! आपकी कार रेस से बाहर हो गई।')}},1000);
+}
+function submitAnswer(i){if(!quizOpen)return;clearInterval(timerHandle);quizOpen=false;if(i===questions[level-1].a){answersCorrect++;toast('सही जवाब! अगला Level खुल गया।');level++;$('level').textContent=Math.min(level,5);if(level>5){finish(true);return}progress=0;running=true;hideOverlay();updateHud();last=performance.now();requestAnimationFrame(loop)}else eliminate('गलत जवाब! आपकी कार रेस से बाहर हो गई।')}
+function eliminate(msg){quizOpen=false;playerEliminated=true;gameOver=true;running=false;$('controls').classList.add('hidden');toast(msg);finish(false)}
+function finish(won){
+ gameOver=true;running=false;quizOpen=false;clearInterval(timerHandle);$('controls').classList.add('hidden');
+ let survivors=aiTeams.filter(a=>!a.eliminated);let winner=won?selectedTeam:(survivors.sort((a,b)=>b.level-a.level)[0]?.team||'कोई नहीं');
+ $('endTitle').textContent=won?'🏆 PGON CHAMPION!':'RACE OVER';
+ $('endText').textContent=won?'शानदार! आपने पाँचों Quiz Checkpoints पार कर लिए।':`आपने ${answersCorrect} में से ${questions.length} सही जवाब दिए। रेस में आगे बढ़ने के लिए फिर प्रयास करें।`;
+ $('standings').innerHTML=`<p class="pill">आपकी टीम: <b>${selectedTeam}</b></p><p class="pill">सही जवाब: <b>${answersCorrect}/5</b></p><p class="pill">रेस लीडर (सिम्युलेटेड AI): <b>${winner}</b></p><p class="small">AI प्रतिद्वंद्वियों के परिणाम इस prototype में simulated हैं।</p>`;
+ showCard('endCard');updateHud();
+}
+document.querySelectorAll('.team').forEach(b=>b.addEventListener('click',()=>{selectedTeam=b.dataset.team;document.querySelectorAll('.team').forEach(x=>x.classList.toggle('selected',x===b))}));
+$('start').onclick=startGame;$('again').onclick=()=>{showCard('startCard');$('position').textContent='—';$('status').textContent='READY'};
+function bindHold(id,fn){let el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();fn(true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>fn(false)))}
+let left=false,right=false,gas=false,brake=false;
+bindHold('left',v=>left=v);bindHold('right',v=>right=v);bindHold('gas',v=>gas=v);bindHold('brake',v=>brake=v);
+function controlsLoop(){if(running&&!quizOpen){if(left)lane=Math.max(-1,lane-.025);if(right)lane=Math.min(1,lane+.025);if(gas)speed=Math.min(.9,speed+.012);else if(brake)speed=Math.max(.18,speed-.02);else speed=Math.max(.35,speed-.002)}requestAnimationFrame(controlsLoop)}controlsLoop();
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')left=true;if(e.key==='ArrowRight')right=true;if(e.key==='ArrowUp')gas=true;if(e.key==='ArrowDown')brake=true});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft')left=false;if(e.key==='ArrowRight')right=false;if(e.key==='ArrowUp')gas=false;if(e.key==='ArrowDown')brake=false});
+draw();
+})();
+</script>
+</body></html>
