@@ -1,24 +1,19 @@
-
 {
-  "name": "Yuva Josh",
-  "short_name": "Yuva Josh",
-  "description": "A digital platform for young voices, ideas and knowledge.",
-  "start_url": "./index.html",
+  "name": "AY Media",
+  "short_name": "AY Media",
+  "description": "AY Media - Voice That Roars",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#07111f",
-  "theme_color": "#101010",
+  "theme_color": "#07111f",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icon-512.png",
+      "src": "./ay-media-icon512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
