@@ -1,283 +1,164 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ishi ❤️ AI | AY Media</title>
-
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;background:#07111f;color:#eef5ff;
- font-family:Arial,sans-serif;min-height:100vh;
+ font-family:Arial,sans-serif;height:100vh;
+ display:flex;justify-content:center;align-items:center;
 }
-header{
- padding:20px;border-bottom:1px solid #20334b;
- display:flex;align-items:center;justify-content:space-between;
+.app{
+ width:100%;max-width:520px;height:100vh;max-height:850px;
+ display:flex;flex-direction:column;background:#0d1b2d;
+ border:1px solid #263b55;
 }
-.brand{font-size:25px;font-weight:bold;color:#a9d8ff}
-.brand small{display:block;font-size:10px;letter-spacing:3px;color:#819bb7}
-.status{font-size:12px;color:#80d9b0}
-main{
- max-width:760px;margin:auto;padding:25px 18px;
- display:flex;flex-direction:column;min-height:85vh;
-}
-.welcome{text-align:center;margin:25px 0}
-.avatar{
- width:90px;height:90px;border-radius:30px;
- margin:auto;background:linear-gradient(140deg,#174b7d,#10243e);
- display:grid;place-items:center;font-size:38px;
- box-shadow:0 0 35px #174b7d66;
-}
-h1{margin-bottom:5px;font-size:32px}
-.sub{color:#91aac6;font-size:14px}
-#messages{flex:1;display:flex;flex-direction:column;gap:14px}
+header{padding:18px;background:#10243b;text-align:center}
+header h2{margin:0;color:#8bd5ff}
+#status{font-size:12px;color:#a9c3d9;margin-top:6px}
+#messages{flex:1;overflow-y:auto;padding:15px}
 .msg{
- max-width:85%;padding:13px 16px;border-radius:17px;
- line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;
+ padding:12px 14px;margin:10px 0;border-radius:14px;
+ max-width:85%;white-space:pre-wrap;line-height:1.5;
 }
-.user{align-self:flex-end;background:#174b7d}
-.ishi{align-self:flex-start;background:#14263c;border:1px solid #263d57}
-.input-area{
- display:flex;gap:8px;background:#102036;
- border:1px solid #2a4564;border-radius:18px;padding:9px;
-}
+.user{background:#176b9c;margin-left:auto}
+.ishi{background:#20334a;margin-right:auto}
+.controls{padding:12px;background:#10243b}
+.inputrow{display:flex;gap:8px}
 input{
- flex:1;min-width:0;background:transparent;border:0;
- outline:0;color:white;font-size:15px;padding:9px;
+ flex:1;min-width:0;padding:13px;border-radius:10px;
+ border:1px solid #45617c;background:#07111f;color:white;
+ font-size:16px;
 }
 button{
- border:0;border-radius:13px;padding:12px 15px;
- background:#2675b9;color:white;font-weight:bold;
+ padding:11px 14px;border:0;border-radius:10px;
+ background:#1685bd;color:white;font-weight:bold;
 }
-button:disabled{opacity:.5}
-button:active{opacity:.7}
-.tools{display:flex;justify-content:center;gap:10px;margin-top:12px}
-.tools button{background:#172c44}
-footer{text-align:center;color:#7189a4;font-size:11px;margin-top:25px}
+.extra{display:flex;gap:8px;margin-top:9px}
+.extra button{flex:1;background:#29445e}
 </style>
 </head>
-
 <body>
-
+<div class="app">
 <header>
- <div class="brand">ISHI ❤️ AI
-  <small>POWERED BY AY MEDIA</small>
- </div>
- <div class="status" id="status">● Checking AI...</div>
+<h2>Ishi ❤️ AI</h2>
+<div id="status">AI से जुड़ रहा है...</div>
 </header>
 
-<main>
+<div id="messages">
+<div class="msg ishi">नमस्ते! मैं Ishi हूँ। मुझसे कुछ भी पूछिए। ❤️</div>
+</div>
 
-<section class="welcome">
- <div class="avatar">❤️</div>
- <h1>नमस्कार! मैं Ishi ❤️ हूँ।</h1>
- <div class="sub">Your intelligent AI assistant</div>
- <p class="sub">आप हिंदी या English में बात कर सकते हैं।</p>
-
- <button onclick="speakIshi('नमस्कार! मैं इशी हूँ। आप कैसे हैं?')">
- 🔊 Test Ishi Voice
- </button>
-</section>
-
-<section id="messages">
- <div class="msg ishi">
- नमस्कार! मैं Ishi ❤️ हूँ। आज आप मुझसे क्या बात करना चाहते हैं?
- </div>
-</section>
-
-<section>
- <div class="input-area">
-  <input id="prompt" placeholder="Ishi से कुछ पूछिए..." autocomplete="off">
-  <button id="sendBtn" onclick="sendMessage()">Send</button>
- </div>
-
- <div class="tools">
-  <button onclick="startVoice()">🎙 Speak</button>
-  <button onclick="stopVoice()">■ Stop</button>
- </div>
-</section>
-
-<footer>AY MEDIA © 2026 · ISHI ❤️ AI</footer>
-
-</main>
+<div class="controls">
+<div class="inputrow">
+<input id="prompt" placeholder="अपना संदेश लिखें..." />
+<button onclick="sendMessage()">Send</button>
+</div>
+<div class="extra">
+<button onclick="startVoice()">🎤 बोलें</button>
+<button onclick="stopVoice()">आवाज़ बंद</button>
+</div>
+</div>
+</div>
 
 <script>
+const API_URL="https://yellow-rain-7ed7.1408anchalyadav.workers.dev/";
+const messages=document.getElementById("messages");
+const promptBox=document.getElementById("prompt");
+const statusBox=document.getElementById("status");
 
-// YOUR CLOUDFLARE WORKER
-const API_URL =
-"https://yellow-rain-7ed7.1408anchalyadav.workers.dev/";
+let history=[
+ {role:"system",content:"तुम Ishi नाम की एक सहायक AI हो। हिंदी में स्वाभाविक, स्पष्ट और मददगार जवाब दो।"}
+];
 
-const input = document.getElementById("prompt");
-const messages = document.getElementById("messages");
-const statusText = document.getElementById("status");
-const sendBtn = document.getElementById("sendBtn");
-
-let history = [];
-let recognition = null;
-
-// VOICE
-function speakIshi(text) {
- if (!("speechSynthesis" in window)) {
-  alert("Voice is not supported in this browser.");
-  return;
- }
-
- window.speechSynthesis.cancel();
-
- const speech = new SpeechSynthesisUtterance(text);
- speech.lang = "hi-IN";
- speech.rate = 1;
- speech.pitch = 1;
- speech.volume = 1;
-
- const voices = window.speechSynthesis.getVoices();
- const hindiVoice = voices.find(v =>
-  v.lang.toLowerCase().startsWith("hi")
- );
-
- if (hindiVoice) speech.voice = hindiVoice;
-
- window.speechSynthesis.speak(speech);
-}
-
-// ADD MESSAGE
-function addMessage(text, type) {
- const div = document.createElement("div");
- div.className = "msg " + type;
- div.textContent = text;
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
  messages.appendChild(div);
- div.scrollIntoView({behavior:"smooth"});
+ messages.scrollTop=messages.scrollHeight;
  return div;
 }
 
-// CHECK SERVER
-async function checkServer() {
- try {
-  const response = await fetch(API_URL);
-  const data = await response.json();
-
-  if (data.status === "online") {
-   statusText.textContent = "● AI Server Online";
-  } else {
-   statusText.textContent = "● Server Error";
-  }
- } catch (error) {
-  statusText.textContent = "● Connection Error";
+async function checkConnection(){
+ try{
+  const r=await fetch(API_URL);
+  if(!r.ok) throw new Error("Server error");
+  statusBox.textContent="Server ऑनलाइन है";
+ }catch(e){
+  statusBox.textContent="Server से कनेक्शन नहीं हुआ";
  }
 }
+checkConnection();
 
-checkServer();
+async function sendMessage(){
+ const text=promptBox.value.trim();
+ if(!text)return;
 
-// SEND MESSAGE TO AI
-async function sendMessage() {
- const text = input.value.trim();
- if (!text || sendBtn.disabled) return;
+ promptBox.value="";
+ addMessage(text,"user");
+ history.push({role:"user",content:text});
 
- addMessage(text, "user");
- input.value = "";
+ const loading=addMessage("Ishi जवाब तैयार कर रही है...","ishi");
 
- sendBtn.disabled = true;
-
- const loading = addMessage("Ishi ❤️ सोच रही है...", "ishi");
-
- try {
-  const updatedHistory = [
-   ...history,
-   {role:"user", content:text}
-  ];
-
-  const response = await fetch(API_URL, {
+ try{
+  const response=await fetch(API_URL,{
    method:"POST",
-   headers:{
-    "Content-Type":"application/json"
-   },
-   body:JSON.stringify({
-    messages:updatedHistory
-   })
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:history})
   });
 
-  const data = await response.json();
+  const data=await response.json();
 
-  if (!response.ok || !data.success) {
-   throw new Error(data.error || "AI response failed");
-  }
+  if(!response.ok) throw new Error(data.error||"API request failed");
 
-  const reply = data.reply || data.response;
+  const reply=data.reply||data.response||data.result?.response;
 
-  if (!reply) {
-   throw new Error("Empty AI response");
-  }
+  if(!reply) throw new Error(data.error||"AI से जवाब नहीं मिला");
 
-  history = [
-   ...updatedHistory,
-   {role:"assistant", content:reply}
-  ];
-
-  loading.textContent = reply;
-
+  loading.textContent=reply;
+  history.push({role:"assistant",content:reply});
   speakIshi(reply);
 
-  statusText.textContent = "● Ishi ❤️ Online";
-
- } catch (error) {
-  loading.textContent =
-   "माफ कीजिए, अभी कनेक्शन में समस्या है। कृपया दोबारा कोशिश करें।";
-
-  statusText.textContent = "● AI Connection Error";
-
-  console.error(error);
-  
- } finally {
-  sendBtn.disabled = false;
-  input.focus();
+ }catch(error){
+  loading.textContent="कनेक्शन में समस्या: "+error.message;
  }
 }
 
-// ENTER TO SEND
-input.addEventListener("keydown", function(e) {
- if (e.key === "Enter") sendMessage();
+promptBox.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
 });
 
-// MICROPHONE
-function startVoice() {
- const SR = window.SpeechRecognition ||
-            window.webkitSpeechRecognition;
+function speakIshi(text){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="hi-IN";
+ utterance.rate=0.95;
+ speechSynthesis.speak(utterance);
+}
 
- if (!SR) {
-  alert("Voice recognition इस browser में उपलब्ध नहीं है।");
+function stopVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+
+function startVoice(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  alert("इस ब्राउज़र में Voice Input उपलब्ध नहीं है।");
   return;
  }
-
- if (recognition) recognition.stop();
-
- recognition = new SR();
- recognition.lang = "hi-IN";
- recognition.interimResults = false;
-
- recognition.onresult = function(e) {
-  input.value = e.results[0][0].transcript;
+ const recognition=new Recognition();
+ recognition.lang="hi-IN";
+ recognition.onresult=e=>{
+  promptBox.value=e.results[0][0].transcript;
   sendMessage();
  };
-
- recognition.onerror = function(e) {
-  console.log("Voice error:", e.error);
- };
-
  recognition.start();
 }
-
-// STOP
-function stopVoice() {
- if (recognition) recognition.stop();
-
- if (window.speechSynthesis) {
-  window.speechSynthesis.cancel();
- }
-}
-
 </script>
-
 </body>
 </html>
