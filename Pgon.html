@@ -1,169 +1,390 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#07111f">
-<title>PGON | AY Media Racing Quiz</title>
+<title>PGON 5.0 | AY Media Open World</title>
 <style>
-:root{--bg:#07111f;--panel:#101e31;--gold:#f5b942;--muted:#a9b8cc;--line:#2c4059}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font-family:Arial, sans-serif;overflow:hidden}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 16px;font-weight:700}
-#game{position:relative;width:100vw;height:100dvh;min-height:560px;background:linear-gradient(#142d4b,#07111f)}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}
-.pill{background:#07111fe8;border:1px solid var(--line);padding:9px 12px;border-radius:12px;font-size:13px;box-shadow:0 4px 16px #0005}
-#brand{font-weight:900;letter-spacing:2px;color:var(--gold)}
-#controls{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px;pointer-events:none}
-.controlGroup{display:flex;gap:12px;pointer-events:auto}
-.ctrl{width:68px;height:60px;background:#10243bdc;color:white;border:1px solid #64809f;font-size:25px;touch-action:none}
-#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#020812b8;backdrop-filter:blur(5px);z-index:5}
-.card{width:min(540px,100%);max-height:92%;overflow:auto;background:linear-gradient(145deg,#142842,#091626);border:1px solid #38516e;border-radius:22px;padding:22px;box-shadow:0 20px 60px #0009}
-h1,h2,p{margin-top:0}h1{font-size:34px;letter-spacing:2px;margin-bottom:4px}h2{font-size:22px;margin-bottom:10px}.sub{color:var(--muted);line-height:1.5}
-.gold{color:var(--gold)}.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
-.team{background:#0a1728;color:#fff;border:1px solid #405773;padding:14px 8px;min-height:72px}.team.selected{border:2px solid var(--gold);background:#25324a}
-.primary{background:var(--gold);color:#15100a;width:100%;margin-top:12px}.secondary{background:#203650;color:#fff}
-.option{display:block;width:100%;text-align:left;background:#0a192b;color:white;border:1px solid #38516e;margin:9px 0;padding:14px}
-.option:active,.option:hover{border-color:var(--gold)}
-#timerbar{height:9px;background:#31465e;border-radius:9px;overflow:hidden;margin:12px 0}
-#timerfill{height:100%;width:100%;background:var(--gold);transition:width .1s linear}
-.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}
-#toast{position:absolute;top:23%;left:50%;transform:translateX(-50%);background:#07111fee;border:1px solid var(--gold);padding:12px 18px;border-radius:14px;z-index:3;text-align:center;display:none;max-width:90%}
-@media(max-width:480px){.card{padding:18px}h1{font-size:29px}.pill{font-size:11px;padding:8px}.ctrl{width:62px;height:56px}}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#07111f;color:white;font-family:Arial}
+canvas{display:block}
+#hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;z-index:3}
+.panel{background:#07111fee;border:1px solid #49617c;border-radius:12px;padding:9px 11px;font-size:12px}
+#brand{color:#f5b942;font-weight:900;letter-spacing:2px}
+#mission{position:fixed;top:65px;left:10px;z-index:3;background:#07111fdb;border-radius:9px;padding:9px;font-size:12px}
+#controls{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 12px;z-index:4;pointer-events:none}
+.group{display:flex;gap:5px;flex-wrap:wrap;max-width:49%;pointer-events:auto}
+.ctrl{width:54px;height:54px;border-radius:14px;background:#10243beF;border:1px solid #829bb6;color:white;font-size:20px;font-weight:bold;touch-action:none;user-select:none}
+.action{width:60px;height:47px;font-size:11px}
+#overlay{position:fixed;inset:0;background:#020812eF;display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
+.card{width:min(470px,100%);background:linear-gradient(145deg,#18304c,#081524);border:1px solid #47617f;border-radius:22px;padding:22px;max-height:94vh;overflow:auto}
+h1{font-size:38px;margin:7px 0;color:#f5b942;letter-spacing:3px}
+p{line-height:1.5;color:#c4d2e1}
+button{cursor:pointer}
+.start{width:100%;padding:15px;border:0;border-radius:12px;background:#f5b942;color:#111;font-weight:900;font-size:16px;margin-top:12px}
+.choice{padding:10px 13px;border-radius:10px;border:1px solid #526a85;background:#10243b;color:white;margin:3px}
+.choice.selected{border:2px solid #f5b942}
+#toast{position:fixed;top:25%;left:50%;transform:translateX(-50%);z-index:8;background:#07111fee;border:1px solid #f5b942;border-radius:12px;padding:12px 18px;display:none;text-align:center;max-width:90%}
+#map{position:fixed;right:10px;top:112px;width:95px;height:95px;border:1px solid #f5b942;border-radius:50%;background:#07111dbb;z-index:3}
+@media(max-width:390px){.ctrl{width:46px;height:49px}.action{width:53px;font-size:10px}.panel{font-size:10px;padding:7px}}
 </style>
 </head>
 <body>
-<div id="game">
-<canvas id="scene"></canvas>
-<div class="hud">
- <div class="pill"><span id="brand">PGON</span> <span class="small">· AY MEDIA</span></div>
- <div class="pill">LEVEL <b id="level">1</b>/5 · <span id="teamLabel">Choose team</span></div>
- <div class="pill">POSITION <b id="position">—</b> · <b id="status">READY</b></div>
+<div id="hud">
+ <div class="panel"><span id="brand">PGON 5.0</span><br>AY MEDIA</div>
+ <div class="panel">OPEN WORLD<br><span id="vehicleStatus">ON FOOT</span></div>
+ <div class="panel">MISSION <b id="score">0/5</b></div>
 </div>
+<div id="mission">Find the golden mission marker</div>
+<canvas id="map" width="180" height="180"></canvas>
 <div id="toast"></div>
-<div id="controls" class="hidden">
- <div class="controlGroup"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div>
- <div class="controlGroup"><button class="ctrl" id="brake">−</button><button class="ctrl" id="gas">▲</button></div>
+<div id="controls">
+ <div class="group">
+  <button class="ctrl" id="left">◀</button>
+  <button class="ctrl" id="right">▶</button>
+  <button class="ctrl" id="forward">▲</button>
+  <button class="ctrl" id="back">▼</button>
+ </div>
+ <div class="group">
+  <button class="ctrl action" id="jump">JUMP</button>
+  <button class="ctrl action" id="run">RUN</button>
+  <button class="ctrl action" id="interact">ENTER</button>
+ </div>
 </div>
+
 <div id="overlay">
- <div class="card" id="startCard">
-  <div class="small gold">AY MEDIA PRESENTS</div><h1>PGON</h1><h2>POLITICAL RACING QUIZ</h2>
-  <p class="sub">तीन टीमों की रेस। रास्ते में ज्ञान की चुनौती। सही जवाब देकर अगले Level में पहुँचो। हर प्रश्न के लिए 20 सेकंड।</p>
-  <b>अपनी टीम चुनें</b>
-  <div class="teams">
-   <button class="team selected" data-team="BJP">BJP<br><span class="small">Team</span></button>
-   <button class="team" data-team="SP">SP<br><span class="small">Team</span></button>
-   <button class="team" data-team="Congress">Congress<br><span class="small">Team</span></button>
-  </div>
-  <p class="small">आप अपनी कार चलाएँगे। बाकी दो टीमें AI opponents होंगी। यह एक शैक्षिक, काल्पनिक गेम है; किसी पार्टी का समर्थन नहीं करता।</p>
-  <button class="primary" id="start">START RACE</button>
-  <p class="small" style="margin:12px 0 0">Controls: ◀ ▶ से कार मोड़ें · ▲ से तेज़ करें · − से धीमा करें।</p>
- </div>
- <div class="card hidden" id="quizCard">
-  <div class="small gold">QUIZ CHECKPOINT · <span id="qLevel">LEVEL 1</span></div>
-  <h2 id="question">Question</h2>
-  <div id="timerbar"><div id="timerfill"></div></div>
-  <div style="display:flex;justify-content:space-between"><b class="gold" id="timerText">20s</b><span class="small">20 seconds</span></div>
-  <div id="answers"></div>
-  <p class="small">सही उत्तर देने पर अगला रेस Level खुलेगा। गलत उत्तर या समय समाप्त होने पर आपकी रेस समाप्त होगी।</p>
- </div>
- <div class="card hidden" id="endCard">
-  <div class="small gold">PGON · RACE REPORT</div><h2 id="endTitle">Race complete</h2>
-  <p id="endText" class="sub"></p><div id="standings"></div>
-  <button class="primary" id="again">RACE AGAIN</button>
+ <div class="card">
+  <small style="color:#f5b942">AY MEDIA PRESENTS</small>
+  <h1>PGON 5.0</h1>
+  <h3>OPEN WORLD ADVENTURE</h3>
+  <p>Explore a 3D city, drive cars, discover golden missions and experience a third-person camera.</p>
+  <b>Choose your avatar</b><br><br>
+  <button class="choice selected" data-avatar="0">Explorer</button>
+  <button class="choice" data-avatar="1">Urban</button>
+  <button class="choice" data-avatar="2">Sport</button>
+  <p style="font-size:12px">Mobile controls · 3D city · Vehicles · Missions · Sound</p>
+  <button class="start" id="start">START GAME</button>
  </div>
 </div>
-</div>
-<script>
-(()=>{
-const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
 const $=id=>document.getElementById(id);
-let W=0,H=0,selectedTeam='BJP',running=false,paused=false,gameOver=false;
-let lane=0,speed=0.48,progress=0,level=1,frame=0,last=0,questionTimer=20,timerHandle=null,quizOpen=false;
-let playerEliminated=false,aiTeams=[],answersCorrect=0;
-const teams=['BJP','SP','Congress'];
-const colors={BJP:'#f39b28',SP:'#2e9d76',Congress:'#477bd4'};
-const questions=[
- {q:'भारतीय संविधान कब लागू हुआ?',o:['15 अगस्त 1947','26 जनवरी 1950','26 नवंबर 1949','2 अक्टूबर 1950'],a:1},
- {q:'लोकसभा का सामान्य कार्यकाल कितना होता है?',o:['3 वर्ष','4 वर्ष','5 वर्ष','6 वर्ष'],a:2},
- {q:'भारत में मतदान की न्यूनतम आयु क्या है?',o:['16 वर्ष','18 वर्ष','21 वर्ष','25 वर्ष'],a:1},
- {q:'भारतीय संसद के दो सदन कौन-से हैं?',o:['लोकसभा और विधानसभा','लोकसभा और राज्यसभा','राज्यसभा और पंचायत','विधानसभा और परिषद'],a:1},
- {q:'भारतीय संविधान का संरक्षक किसे माना जाता है?',o:['सर्वोच्च न्यायालय','निर्वाचन आयोग','वित्त आयोग','मंत्रिपरिषद'],a:0}
-];
-function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight}
-addEventListener('resize',resize);resize();
-function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
-function roadY(t){return H*.38+t*t*H*.78}
-function roadHalf(t){return W*(.035+t*.48)}
-function drawCar(x,y,scale,color,isPlayer=false){
- ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
- ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,8,25,9,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#111';ctx.fillRect(-23,-9,8,22);ctx.fillRect(15,-9,8,22);
- poly([[-21,5],[-18,-12],[-12,-23],[12,-23],[19,-12],[22,5],[16,11],[-16,11]],color);
- poly([[-12,-15],[-8,-22],[8,-22],[13,-15]],'#a9d8ec');
- ctx.fillStyle='#fff';ctx.fillRect(-15,3,7,3);ctx.fillRect(8,3,7,3);
- if(isPlayer){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(-24,-25,48,40)}
- ctx.restore();
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x8db5cf);
+scene.fog=new THREE.Fog(0x8db5cf,65,220);
+
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xd9edff,0x45513a,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(-40,80,35);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+scene.add(sun);
+
+const material=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const world=new THREE.Group();
+scene.add(world);
+
+function cube(parent,x,y,z,sx,sy,sz,m){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;
+ parent.add(o);return o;
 }
-function draw(){
- ctx.clearRect(0,0,W,H);
- const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#173958');sky.addColorStop(.55,'#8a9e9e');sky.addColorStop(1,'#172b37');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- // distant city skyline
- for(let i=0;i<15;i++){let x=i*W/13-20,hh=35+(i*37%75);ctx.fillStyle=i%2?'#29445a':'#38566a';ctx.fillRect(x,H*.38-hh,28,hh)}
- // perspective road
- poly([[W*.46,H*.38],[W*.54,H*.38],[W*1.12,H],[W*-.12,H]],'#343b43');
- for(let side of [-1,1]){poly([[W*.46+side*W*.04,H*.38],[W*.46+side*W*.055,H*.38],[W*.5+side*W*.6,H],[W*.5+side*W*.64,H]],'#d6d4bd')}
- for(let i=0;i<12;i++){let t=((i/12+(frame*.012)%1)%1),y=roadY(t),half=roadHalf(t),dash=3+t*15;ctx.fillStyle='#f5e7ad';ctx.fillRect(W/2-dash/2,y,dash,Math.max(2,t*22))}
- // track side lights
- for(let i=0;i<10;i++){let t=((i/10+(frame*.009)%1)%1),y=roadY(t),half=roadHalf(t);ctx.fillStyle='#f6bd4c';ctx.fillRect(W/2-half-8,y-5,4,Math.max(3,t*10));ctx.fillRect(W/2+half+4,y-5,4,Math.max(3,t*10))}
- // AI rivals ahead
- const rivalOffsets=[-.34,.34];
- aiTeams.forEach((a,i)=>{if(!a.eliminated){let y=H*.57+Math.sin(frame*.03+i)*5;drawCar(W/2+rivalOffsets[i]*W*.45,y,0.7,colors[a.team],false)}});
- drawCar(W/2+lane*W*.25,H*.82,1.25,colors[selectedTeam],true);
- // player label
- ctx.fillStyle='#fff';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(selectedTeam+' RACER',W/2+lane*W*.25,H*.82+42);
- requestAnimationFrame(draw);
+function cylinder(parent,x,y,z,r1,r2,h,m){
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,12),m);
+ o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o;
 }
-function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1800)}
-function showCard(which){['startCard','quizCard','endCard'].forEach(id=>$(id).classList.toggle('hidden',id!==which));$('overlay').classList.remove('hidden')}
-function hideOverlay(){$('overlay').classList.add('hidden')}
-function updateHud(){$('level').textContent=Math.min(level,5);$('teamLabel').textContent=selectedTeam;$('status').textContent=quizOpen?'QUIZ':gameOver?'FINISHED':'RACING';}
-function startGame(){
- aiTeams=teams.filter(t=>t!==selectedTeam).map((team,i)=>({team,eliminated:false,level:1,delay:Math.random()*2+1}));
- lane=0;speed=.5;progress=0;level=1;frame=0;answersCorrect=0;gameOver=false;playerEliminated=false;running=true;quizOpen=false;
- $('controls').classList.remove('hidden');$('position').textContent='3 TEAMS';updateHud();hideOverlay();last=performance.now();requestAnimationFrame(loop);
+
+// World
+cube(world,0,-.55,0,220,1,220,material(0x526b4b));
+const road=material(0x303941),line=material(0xe6e2c9);
+for(let z=-100;z<=100;z+=40){
+ cube(world,0,-.02,z,220,.08,9,road);
+ for(let x=-100;x<100;x+=12)cube(world,x,.04,z,5,.025,.16,line);
 }
-function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.05);last=now;frame++;
- if(!quizOpen&&!gameOver){progress+=speed*dt;aiTeams.forEach(a=>{if(!a.eliminated){a.delay-=dt;if(a.delay<=0){if(Math.random()>.22){a.level++;a.delay=2.5+Math.random()*2;if(a.level>5)a.finished=true}else{a.eliminated=true}}}});
-  if(progress>=level*7.5){progress=0;openQuiz()}
-  const active=aiTeams.filter(a=>!a.eliminated&&!a.finished).length+(playerEliminated?0:1);$('position').textContent=active+' ACTIVE';
+for(let x=-100;x<=100;x+=40){
+ cube(world,x,-.01,0,9,.08,220,road);
+ for(let z=-100;z<100;z+=12)cube(world,x,.04,z,.16,.025,5,line);
+}
+
+// Buildings with collision boxes
+const buildingMats=[0x8a9ca5,0x6d7e91,0xc0b9a4,0x586d7d,0x9d8b79].map(c=>material(c));
+const obstacles=[];
+for(let x=-90;x<=90;x+=20){
+ for(let z=-90;z<=90;z+=20){
+  if(Math.abs(x%40)<3||Math.abs(z%40)<3)continue;
+  const bx=x+(Math.random()-.5)*2,bz=z+(Math.random()-.5)*2;
+  const w=8+Math.random()*4,d=8+Math.random()*4,h=8+Math.random()*22;
+  const b=cube(world,bx,h/2,bz,w,h,d,buildingMats[Math.floor(Math.random()*buildingMats.length)]);
+  obstacles.push({x:bx,z:bz,w,d});
+  for(let yy=3;yy<h-2;yy+=4){
+   for(let xx=-w/2+1;xx<w/2-1;xx+=2.5)
+    cube(world,bx+xx,yy,bz-d/2-.05,.9,1.4,.08,material(0x9ed5e6));
+  }
  }
- requestAnimationFrame(loop);
 }
-function openQuiz(){quizOpen=true;running=false;questionTimer=20;const q=questions[level-1];$('qLevel').textContent='LEVEL '+level;$('question').textContent=q.q;$('timerText').textContent='20s';$('timerfill').style.width='100%';
- $('answers').innerHTML='';q.o.forEach((opt,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+opt;b.onclick=()=>submitAnswer(i);$('answers').appendChild(b)});
- showCard('quizCard');updateHud();
- clearInterval(timerHandle);timerHandle=setInterval(()=>{questionTimer--; $('timerText').textContent=questionTimer+'s';$('timerfill').style.width=(questionTimer/20*100)+'%';if(questionTimer<=5)$('timerfill').style.background='#ef6262';if(questionTimer<=0){clearInterval(timerHandle);eliminate('समय समाप्त! आपकी कार रेस से बाहर हो गई।')}},1000);
+
+// Trees
+for(let i=0;i<65;i++){
+ const x=(Math.random()-.5)*190,z=(Math.random()-.5)*190;
+ if(Math.abs(x%40)<7||Math.abs(z%40)<7)continue;
+ cylinder(world,x,1.2,z,.35,.5,2.4,material(0x64462d));
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(2.2,9,8),material(0x2e7544));
+ crown.position.set(x,3.4,z);world.add(crown);
 }
-function submitAnswer(i){if(!quizOpen)return;clearInterval(timerHandle);quizOpen=false;if(i===questions[level-1].a){answersCorrect++;toast('सही जवाब! अगला Level खुल गया।');level++;$('level').textContent=Math.min(level,5);if(level>5){finish(true);return}progress=0;running=true;hideOverlay();updateHud();last=performance.now();requestAnimationFrame(loop)}else eliminate('गलत जवाब! आपकी कार रेस से बाहर हो गई।')}
-function eliminate(msg){quizOpen=false;playerEliminated=true;gameOver=true;running=false;$('controls').classList.add('hidden');toast(msg);finish(false)}
-function finish(won){
- gameOver=true;running=false;quizOpen=false;clearInterval(timerHandle);$('controls').classList.add('hidden');
- let survivors=aiTeams.filter(a=>!a.eliminated);let winner=won?selectedTeam:(survivors.sort((a,b)=>b.level-a.level)[0]?.team||'कोई नहीं');
- $('endTitle').textContent=won?'🏆 PGON CHAMPION!':'RACE OVER';
- $('endText').textContent=won?'शानदार! आपने पाँचों Quiz Checkpoints पार कर लिए।':`आपने ${answersCorrect} में से ${questions.length} सही जवाब दिए। रेस में आगे बढ़ने के लिए फिर प्रयास करें।`;
- $('standings').innerHTML=`<p class="pill">आपकी टीम: <b>${selectedTeam}</b></p><p class="pill">सही जवाब: <b>${answersCorrect}/5</b></p><p class="pill">रेस लीडर (सिम्युलेटेड AI): <b>${winner}</b></p><p class="small">AI प्रतिद्वंद्वियों के परिणाम इस prototype में simulated हैं।</p>`;
- showCard('endCard');updateHud();
+
+// Landmark
+cube(world,0,3,-55,12,6,2,material(0x354f68));
+cube(world,0,6.5,-53.8,10,.6,.15,material(0xffc43d));
+
+// Avatar
+const player=new THREE.Group();
+scene.add(player);
+let avatarColor=0x287fbb;
+function makeAvatar(){
+ player.clear();
+ const bodyMat=material(avatarColor),skin=material(0xd6a77c),dark=material(0x202630);
+ cylinder(player,0,1.15,0,.38,.42,1.05,bodyMat);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.29,16,12),skin);
+ head.position.y=1.95;player.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.3,12,8,0,Math.PI*2,0,Math.PI/2),dark);
+ hair.position.y=2.08;player.add(hair);
+ for(const side of [-1,1]){
+  cylinder(player,side*.2,.42,0,.13,.14,.75,dark);
+  const arm=cylinder(player,side*.48,1.25,0,.12,.14,.72,skin);
+  arm.rotation.z=side*.18;
+ }
 }
-document.querySelectorAll('.team').forEach(b=>b.addEventListener('click',()=>{selectedTeam=b.dataset.team;document.querySelectorAll('.team').forEach(x=>x.classList.toggle('selected',x===b))}));
-$('start').onclick=startGame;$('again').onclick=()=>{showCard('startCard');$('position').textContent='—';$('status').textContent='READY'};
-function bindHold(id,fn){let el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();fn(true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>fn(false)))}
-let left=false,right=false,gas=false,brake=false;
-bindHold('left',v=>left=v);bindHold('right',v=>right=v);bindHold('gas',v=>gas=v);bindHold('brake',v=>brake=v);
-function controlsLoop(){if(running&&!quizOpen){if(left)lane=Math.max(-1,lane-.025);if(right)lane=Math.min(1,lane+.025);if(gas)speed=Math.min(.9,speed+.012);else if(brake)speed=Math.max(.18,speed-.02);else speed=Math.max(.35,speed-.002)}requestAnimationFrame(controlsLoop)}controlsLoop();
-addEventListener('keydown',e=>{if(e.key==='ArrowLeft')left=true;if(e.key==='ArrowRight')right=true;if(e.key==='ArrowUp')gas=true;if(e.key==='ArrowDown')brake=true});
-addEventListener('keyup',e=>{if(e.key==='ArrowLeft')left=false;if(e.key==='ArrowRight')right=false;if(e.key==='ArrowUp')gas=false;if(e.key==='ArrowDown')brake=false});
-draw();
-})();
+makeAvatar();
+
+// Cars
+function makeCar(x,z,color){
+ const car=new THREE.Group(),paint=material(color,.4),glass=material(0x8ec8df,.3),tyre=material(0x15191d);
+ cube(car,0,.65,0,2.1,.65,3.7,paint);
+ cube(car,0,1.2,-.25,1.65,.75,1.8,glass);
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,16),tyre);
+  wheel.rotation.z=Math.PI/2;wheel.position.set(sx*1.05,.4,sz*1.15);car.add(wheel);
+ }
+ car.position.set(x,0,z);car.userData.speed=0;scene.add(car);return car;
+}
+const cars=[makeCar(8,5,0xd43b36),makeCar(-13,-8,0x2979b9),makeCar(15,-22,0xd6a52d)];
+let activeCar=null,inCar=false;
+
+// Missions
+const missions=[],missionPositions=[[25,20],[-35,25],[45,-38],[-45,-45],[0,-85]];
+const gold=material(0xffc43d);
+missionPositions.forEach(p=>{
+ const g=new THREE.Group();
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2,.22,8,24),gold);
+ ring.rotation.x=Math.PI/2;ring.position.y=.25;g.add(ring);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3,8),gold);
+ beam.position.y=1.7;g.add(beam);
+ g.position.set(p[0],0,p[1]);scene.add(g);missions.push(g);
+});
+let missionIndex=0;
+
+// NPCs
+const npcs=[];
+for(let i=0;i<9;i++){
+ const npc=new THREE.Group();
+ cylinder(npc,0,.8,0,.28,.3,.9,material([0xc45b46,0x547ac2,0x4c9568][i%3]));
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),material(0xc99670));
+ head.position.y=1.45;npc.add(head);
+ npc.position.set((Math.random()-.5)*100,0,(Math.random()-.5)*100);
+ scene.add(npc);npcs.push({mesh:npc,angle:Math.random()*6.28});
+}
+
+// Sound
+let audio=null,osc=null,gain=null;
+function startSound(){
+ try{
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  osc=audio.createOscillator();gain=audio.createGain();
+  osc.type='sawtooth';osc.frequency.value=65;gain.gain.value=0;
+  osc.connect(gain);gain.connect(audio.destination);osc.start();
+ }catch(e){toast('Sound unavailable');}
+}
+function beep(freq=440,duration=.12){
+ if(!audio)return;
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.frequency.value=freq;g.gain.value=.07;
+ o.connect(g);g.connect(audio.destination);o.start();
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ o.stop(audio.currentTime+duration);
+}
+function toast(t){
+ $('toast').textContent=t;$('toast').style.display='block';
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',1800);
+}
+
+// Controls
+const keys={};
+let left=false,right=false,forwardTouch=false,backTouch=false,jump=false,run=false;
+addEventListener('keydown',e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(e.key===' ')jump=true;
+ if(e.key.toLowerCase()==='e')interact();
+});
+addEventListener('keyup',e=>{
+ keys[e.key.toLowerCase()]=false;
+ if(e.key===' ')jump=false;
+});
+function hold(id,fn){
+ const el=$(id);
+ el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);fn(true)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>fn(false)));
+}
+hold('left',v=>left=v);
+hold('right',v=>right=v);
+hold('forward',v=>forwardTouch=v);
+hold('back',v=>backTouch=v);
+hold('jump',v=>jump=v);
+hold('run',v=>run=v);
+$('interact').onclick=interact;
+
+function nearCar(){
+ let best=null,dist=6;
+ cars.forEach(c=>{const d=c.position.distanceTo(player.position);if(d<dist){best=c;dist=d}});
+ return best;
+}
+let started=false,angle=0;
+function interact(){
+ if(!started)return;
+ if(inCar){
+  player.position.copy(activeCar.position);
+  player.position.x+=3;activeCar=null;inCar=false;
+  $('vehicleStatus').textContent='ON FOOT';$('interact').textContent='ENTER';
+  toast('Exited vehicle');
+ }else{
+  const c=nearCar();
+  if(c){
+   activeCar=c;inCar=true;
+   $('vehicleStatus').textContent='DRIVING';$('interact').textContent='EXIT';
+   toast('Vehicle entered');beep(160,.2);
+  }else toast('Move closer to a car');
+ }
+}
+
+// Collision
+function blocked(pos){
+ for(const o of obstacles){
+  if(Math.abs(pos.x-o.x)<o.w/2+.7&&Math.abs(pos.z-o.z)<o.d/2+.7)return true;
+ }
+ return false;
+}
+
+let velocityY=0,onGround=true;
+const clock=new THREE.Clock();
+
+function update(dt){
+ if(!started)return;
+ const turn=(right||keys.d||keys.arrowright?1:0)-(left||keys.a||keys.arrowleft?1:0);
+ angle-=turn*dt*(inCar?1.6:2.3);
+ const f=(keys.w||keys.arrowup||forwardTouch?1:0)-(keys.s||keys.arrowdown||backTouch?1:0);
+ const speed=run||keys.shift?9:5;
+ const dir=new THREE.Vector3(Math.sin(angle),0,-Math.cos(angle));
+
+ if(inCar){
+  activeCar.userData.speed+=f*13*dt;
+  activeCar.userData.speed*=Math.pow(.985,dt*60);
+  activeCar.userData.speed=THREE.MathUtils.clamp(activeCar.userData.speed,-8,20);
+  activeCar.rotation.y=angle;
+  const next=activeCar.position.clone().addScaledVector(dir,activeCar.userData.speed*dt);
+  if(!blocked(next))activeCar.position.copy(next);
+  player.position.copy(activeCar.position);player.rotation.y=angle;
+  if(osc&&gain&&audio){
+   gain.gain.setTargetAtTime(.025+Math.abs(activeCar.userData.speed)*.001,audio.currentTime,.08);
+   osc.frequency.setTargetAtTime(55+Math.abs(activeCar.userData.speed)*5,audio.currentTime,.08);
+  }
+ }else{
+  if(osc&&gain&&audio)gain.gain.setTargetAtTime(0,audio.currentTime,.08);
+  player.rotation.y=angle;
+  const move=new THREE.Vector3();
+  if(f)move.addScaledVector(dir,f);
+  if(move.lengthSq()>0){
+   const next=player.position.clone().addScaledVector(move.normalize(),speed*dt);
+   if(!blocked(next))player.position.copy(next);
+  }
+  if(jump&&onGround){velocityY=7;onGround=false;beep(520,.08)}
+  velocityY-=18*dt;player.position.y+=velocityY*dt;
+  if(player.position.y<=0){player.position.y=0;velocityY=0;onGround=true}
+ }
+
+ // Third person camera
+ const offset=new THREE.Vector3(-Math.sin(angle)*8,4.2,Math.cos(angle)*8);
+ camera.position.lerp(player.position.clone().add(offset),1-Math.pow(.001,dt));
+ camera.lookAt(player.position.x,player.position.y+1.3,player.position.z);
+
+ // NPC walking
+ npcs.forEach(n=>{
+  n.angle+=Math.sin(clock.elapsedTime*.5)*.001;
+  n.mesh.position.x+=Math.sin(n.angle)*dt*1.3;
+  n.mesh.position.z+=Math.cos(n.angle)*dt*1.3;
+  n.mesh.rotation.y=n.angle;
+ });
+
+ // Missions
+ if(missionIndex<missions.length){
+  if(player.position.distanceTo(missions[missionIndex].position)<4){
+   missions[missionIndex].visible=false;missionIndex++;
+   $('score').textContent=missionIndex+'/5';beep(720,.2);
+   toast('Mission complete! '+missionIndex+'/5');
+   $('mission').textContent=missionIndex<5?'Find the next golden marker':'All missions completed!';
+   if(missionIndex===5)toast('Congratulations! All missions complete!');
+  }
+ }
+ missions.forEach((m,i)=>{
+  if(m.visible)m.position.y=.25+Math.sin(clock.elapsedTime*2+i)*.25;
+ });
+
+ // Minimap
+ const mc=$('map').getContext('2d');
+ mc.clearRect(0,0,180,180);
+ mc.fillStyle='#1c3343';mc.fillRect(0,0,180,180);
+ mc.strokeStyle='#9cabb5';mc.lineWidth=8;
+ for(let n=0;n<180;n+=40){mc.beginPath();mc.moveTo(n,0);mc.lineTo(n,180);mc.stroke();mc.beginPath();mc.moveTo(0,n);mc.lineTo(180,n);mc.stroke()}
+ mc.fillStyle='#f5b942';
+ missions.forEach((m,i)=>{if(m.visible){mc.beginPath();mc.arc(90+(m.position.x-player.position.x)*.65,90+(m.position.z-player.position.z)*.65,4,0,Math.PI*2);mc.fill()}});
+ mc.fillStyle='#42d8ff';mc.beginPath();mc.arc(90,90,5,0,Math.PI*2);mc.fill();
+}
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05);
+ update(dt);renderer.render(scene,camera);
+}
+animate();
+
+document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));
+ b.classList.add('selected');
+ avatarColor=[0x287fbb,0x2d9b78,0xb94e42][Number(b.dataset.avatar)];
+ makeAvatar();
+});
+
+$('start').onclick=()=>{
+ started=true;$('overlay').classList.add('hidden');
+ startSound();
+ if(audio&&audio.state==='suspended')audio.resume();
+ toast('Welcome to PGON Open World!');
+};
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
-</body></html>
+</body>
+</html>
