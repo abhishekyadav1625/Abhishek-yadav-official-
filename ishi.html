@@ -104,39 +104,55 @@ async function checkConnection(){
 }
 checkConnection();
 
-async function sendMessage(){
- const text=promptBox.value.trim();
- if(!text)return;
 
- promptBox.value="";
+async function sendMessage(){
+ const text = promptBox.value.trim();
+ if(!text) return;
+
+ promptBox.value = "";
  addMessage(text,"user");
  history.push({role:"user",content:text});
 
- const loading=addMessage("Ishi जवाब तैयार कर रही है...","ishi");
+ const loading = addMessage("Ishi जवाब तैयार कर रही है...","ishi");
 
- try{
-  const response=await fetch(API_URL,{
+ try {
+  const response = await fetch(API_URL,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({messages:history})
   });
 
-  const data=await response.json();
+  const raw = await response.text();
+  let data;
 
-  if(!response.ok) throw new Error(data.error||"API request failed");
+  try {
+   data = JSON.parse(raw);
+  } catch {
+   throw new Error("Server ने JSON नहीं भेजा: " + raw.slice(0,200));
+  }
 
-  const reply=data.reply||data.response||data.result?.response;
+  if(!response.ok) {
+   throw new Error("HTTP " + response.status + ": " + (data.error || raw));
+  }
 
-  if(!reply) throw new Error(data.error||"AI से जवाब नहीं मिला");
+  const reply = data.reply ||
+                data.response ||
+                data.result?.response;
 
-  loading.textContent=reply;
+  if(!reply) {
+   throw new Error("जवाब नहीं मिला: " + raw.slice(0,200));
+  }
+
+  loading.textContent = reply;
   history.push({role:"assistant",content:reply});
   speakIshi(reply);
 
- }catch(error){
-  loading.textContent="कनेक्शन में समस्या: "+error.message;
+ } catch(error) {
+  loading.textContent = "समस्या: " + error.message;
+  console.error("Ishi AI:",error);
  }
 }
+
 
 promptBox.addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
