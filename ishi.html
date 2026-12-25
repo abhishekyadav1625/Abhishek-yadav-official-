@@ -85,11 +85,21 @@ function addMessage(text,type){
 
 async function checkConnection(){
  try{
-  const r=await fetch(API_URL);
-  if(!r.ok) throw new Error("Server error");
-  statusBox.textContent="Server ऑनलाइन है";
- }catch(e){
-  statusBox.textContent="Server से कनेक्शन नहीं हुआ";
+  const r = await fetch(API_URL, {
+    method: "GET",
+    cache: "no-store"
+  });
+
+  const data = await r.text();
+
+  if (!r.ok) {
+    throw new Error("HTTP " + r.status + ": " + data);
+  }
+
+  statusBox.textContent = "Server ऑनलाइन है";
+ } catch(e) {
+  statusBox.textContent = "Connection Error: " + e.message;
+  console.error("Ishi connection error:", e);
  }
 }
 checkConnection();
