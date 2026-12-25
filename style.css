@@ -65,3 +65,72 @@
     max-width: 100%;
   }
 }
+/* ISHI AI HOMEPAGE DESIGN */
+
+.ishi-home {
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 50px;
+padding-top: 80px;
+padding-bottom: 80px;
+border-top: 1px solid #263b55;
+}
+
+.ishi-avatar-frame {
+max-width: 350px;
+margin: auto;
+padding: 10px;
+background: #102a43;
+border: 1px solid #56b7ff;
+border-radius: 22px;
+box-shadow: 0 0 35px #123553;
+}
+
+.ishi-avatar {
+width: 100%;
+aspect-ratio: 4/5;
+object-fit: cover;
+display: block;
+border-radius: 15px;
+}
+
+.ishi-online {
+display: block;
+padding: 12px;
+color: #65dba0;
+text-align: center;
+font-size: 12px;
+}
+
+.ishi-home-copy h2 {
+font-size: 48px;
+line-height: 1.2;
+color: white;
+}
+
+.ishi-home-copy h2 em {
+color: #67baff;
+font-style: normal;
+}
+
+.ishi-home-copy p {
+color: #aab7c7;
+line-height: 1.8;
+}
+
+@media(max-width:800px) {
+.ishi-home {
+grid-template-columns: 1fr;
+text-align: center;
+gap: 30px;
+}
+
+.ishi-avatar-frame {
+max-width: 280px;
+}
+
+.ishi-home-copy h2 {
+font-size: 36px;
+}
+}
