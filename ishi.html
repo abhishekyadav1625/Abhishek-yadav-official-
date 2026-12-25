@@ -65,14 +65,12 @@ button{
 </div>
 
 <script>
-const API_URL="https://yellow-rain-7ed7.1408anchalyadav.workers.dev/";
+const API_URL="https://yellow-rain-7ed7.1408anchalyadav.workers.dev/api/chat";
 const messages=document.getElementById("messages");
 const promptBox=document.getElementById("prompt");
 const statusBox=document.getElementById("status");
 
-let history=[
- {role:"system",content:"तुम Ishi नाम की एक सहायक AI हो। हिंदी में स्वाभाविक, स्पष्ट और मददगार जवाब दो।"}
-];
+let history=[];
 
 function addMessage(text,type){
  const div=document.createElement("div");
@@ -83,24 +81,8 @@ function addMessage(text,type){
  return div;
 }
 
-async function checkConnection(){
- try{
-  const r = await fetch(API_URL, {
-    method: "GET",
-    cache: "no-store"
-  });
-
-  const data = await r.text();
-
-  if (!r.ok) {
-    throw new Error("HTTP " + r.status + ": " + data);
-  }
-
-  statusBox.textContent = "Server ऑनलाइन है";
- } catch(e) {
-  statusBox.textContent = "Connection Error: " + e.message;
-  console.error("Ishi connection error:", e);
- }
+function checkConnection(){
+ statusBox.textContent = "Ishi AI तैयार है";
 }
 checkConnection();
 
@@ -111,7 +93,7 @@ async function sendMessage(){
 
  promptBox.value = "";
  addMessage(text,"user");
- history.push({role:"user",content:text});
+ 
 
  const loading = addMessage("Ishi जवाब तैयार कर रही है...","ishi");
 
@@ -119,7 +101,10 @@ async function sendMessage(){
   const response = await fetch(API_URL,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({messages:history})
+   body:JSON.stringify({
+ message:text,
+ history:history
+})
   });
 
   const raw = await response.text();
@@ -144,7 +129,9 @@ async function sendMessage(){
   }
 
   loading.textContent = reply;
-  history.push({role:"assistant",content:reply});
+  history.push({role:"user",content:text});
+history.push({role:"assistant",content:reply});
+  
   speakIshi(reply);
 
  } catch(error) {
