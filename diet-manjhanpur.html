@@ -2,124 +2,729 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>DIET Manjhanpur Kaushambi | AY Media</title>
+<title>DIET Manjhanpur | AY Media</title>
+<meta name="description" content="DIET Manjhanpur Kaushambi: संस्थान परिचय, प्राचार्य, शिक्षक, विद्यार्थी जीवन और 177 विद्यार्थियों की निर्देशिका।">
+<meta name="author" content="Abhishek Yadav">
 
-  <meta name="description" content="DIET Manjhanpur Kaushambi की शैक्षिक गतिविधियों, D.El.Ed विद्यार्थियों, शिक्षकों, संस्थान और छात्र जीवन की जानकारी AY Media पर पढ़ें।">
-
-  <meta name="robots" content="index, follow">
-
-  <link rel="canonical" href="https://abhishekyadav1625.github.io/Abhishek-yadav-official-/diet-manjhanpur.html">
-
-  <meta property="og:title" content="DIET Manjhanpur | AY Media">
-  <meta property="og:description" content="DIET Manjhanpur की शिक्षा, गतिविधियों और विद्यार्थी जीवन की जानकारी।">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://abhishekyadav1625.github.io/Abhishek-yadav-official-/diet-manjhanpur.html">
-
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #07111f;
-      color: #f5f7fa;
-      font-family: Arial, sans-serif;
-      line-height: 1.8;
-    }
-    header {
-      padding: 35px 20px;
-      background: #101d30;
-      text-align: center;
-      border-bottom: 2px solid #d6a83b;
-    }
-    header h1 { color: #f5b942; }
-    main {
-      max-width: 900px;
-      margin: auto;
-      padding: 25px 18px;
-    }
-    section {
-      background: #101d30;
-      margin: 20px 0;
-      padding: 22px;
-      border-radius: 12px;
-    }
-    h2 { color: #f5b942; }
-    a { color: #f5b942; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #101d30;
-    }
-  </style>
+<style>
+:root {
+  --bg:#07111f;
+  --card:#101d30;
+  --gold:#f5b942;
+  --white:#fff;
+  --muted:#c2ccda;
+  --line:#293b52;
+}
+* {box-sizing:border-box;scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.7;
+}
+header {
+  text-align:center;
+  padding:30px 15px;
+  background:#101d30;
+  border-bottom:2px solid var(--gold);
+}
+header h1 {color:var(--gold);margin:0;font-size:30px}
+header p {margin:5px;color:var(--muted)}
+.brand {font-size:13px;letter-spacing:2px;color:var(--gold)}
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+  padding:10px;
+  background:#0b1727;
+  border-bottom:1px solid var(--line);
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  padding:7px 10px;
+  border-radius:6px;
+  font-size:13px;
+}
+nav a:hover {background:var(--gold);color:#07111f}
+.hero {
+  text-align:center;
+  padding:65px 20px;
+  background:linear-gradient(135deg,#172e4a,#07111f);
+}
+.hero h2 {font-size:32px;color:var(--gold);margin:0 0 10px}
+.hero p {max-width:750px;margin:auto;color:var(--muted)}
+.hero a,.book-link {
+  display:inline-block;
+  margin:12px 5px 0;
+  padding:10px 16px;
+  border-radius:7px;
+  background:var(--gold);
+  color:#07111f;
+  text-decoration:none;
+  font-weight:bold;
+}
+.container {max-width:1100px;margin:auto;padding:15px}
+section {padding:35px 0;scroll-margin-top:85px}
+.section-title {
+  color:var(--gold);
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
+  margin-bottom:20px;
+}
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:15px;
+}
+.card h3 {color:var(--gold);margin-top:0}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.teacher-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  padding:15px;
+  border-radius:9px;
+}
+.teacher-card h3 {font-size:16px;margin:0;color:white}
+.teacher-card p {font-size:13px;color:var(--muted);margin:4px 0 0}
+.principal-photo {
+  display:block;
+  width:100%;
+  max-width:420px;
+  height:auto;
+  margin:10px auto 20px;
+  border:2px solid var(--gold);
+  border-radius:12px;
+}
+.photo-placeholder {
+  max-width:420px;
+  margin:15px auto;
+  padding:35px 15px;
+  border:1px dashed var(--gold);
+  border-radius:10px;
+  text-align:center;
+  color:var(--muted);
+}
+input[type="search"] {
+  width:100%;
+  padding:14px;
+  border:1px solid #53647b;
+  border-radius:8px;
+  background:#0b1727;
+  color:white;
+  font-size:16px;
+  margin:10px 0;
+}
+.student-count {color:var(--gold);font-weight:bold}
+.student-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:8px;
+  padding:0;
+  list-style:none;
+}
+.student-list li {
+  background:#0b1727;
+  border:1px solid var(--line);
+  padding:9px 11px;
+  border-radius:7px;
+  font-size:14px;
+}
+.student-number {color:var(--gold);margin-right:7px}
+.event-card {min-height:140px}
+.muted {color:var(--muted)}
+.gallery-note {
+  border:1px dashed var(--gold);
+  border-radius:10px;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+}
+footer {
+  text-align:center;
+  padding:25px 15px;
+  background:#101d30;
+  border-top:2px solid var(--gold);
+  color:var(--muted);
+}
+footer strong {color:var(--gold)}
+.back-top {
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  background:var(--gold);
+  color:#07111f;
+  padding:9px 13px;
+  border-radius:50%;
+  text-decoration:none;
+  font-weight:bold;
+}
+@media(max-width:600px) {
+  header h1 {font-size:23px}
+  .hero h2 {font-size:25px}
+  nav a {font-size:11px;padding:6px}
+  .container {padding:12px}
+}
+</style>
 </head>
 
-<body>
+<body id="top">
+
 <header>
-  <h1>DIET Manjhanpur</h1>
-  <p>District Institute of Education and Training</p>
-  <p>AY Media | Education & Student Documentation</p>
+  <div class="brand">AY MEDIA PRESENTS</div>
+  <h1>DIET MANJHANPUR</h1>
+  <p>जिला शिक्षा एवं प्रशिक्षण संस्थान, मंझनपुर, कौशाम्बी</p>
+  <p>शिक्षा • प्रशिक्षण • विद्यार्थी जीवन • यादें</p>
 </header>
 
-<main>
-  <section>
-    <h2>About DIET Manjhanpur</h2>
-    <p>
-      DIET Manjhanpur, Kaushambi उत्तर प्रदेश की
-      शिक्षक शिक्षा से संबंधित संस्था है। जिसकी प्रिंसिपल निधि शुक्ला मैम है और शबनम मैम दिनेश सर धीरज सर जैसे महान प्रतिष्ठित लेक्चरर है 
-      यह पेज संस्थान के शैक्षिक जीवन, गतिविधियों
-      और विद्यार्थी अनुभवों के दस्तावेजीकरण के लिए
-      AY Media द्वारा तैयार किया गया है।
-    </p>
-  </section>
+<nav>
+  <a href="#about">About</a>
+  <a href="#student-life">Student Life</a>
+  <a href="#principal">Principal</a>
+  <a href="#teachers">Teachers</a>
+  <a href="#students">Students</a>
+  <a href="#events">Events</a>
+  <a href="#books">Books</a>
+  <a href="#gallery">Gallery</a>
+</nav>
 
-  <section>
-    <h2>D.El.Ed Student Life</h2>
-    <p>
-      D.El.Ed विद्यार्थियों का प्रशिक्षण, कक्षा गतिविधियाँ,
-      सांस्कृतिक कार्यक्रम, शैक्षिक अनुभव और संस्थान
-      से जुड़ी यादें इस पेज का हिस्सा होंगी।
-    </p>
-  </section>
+<div class="hero">
+  <h2>हमारा DIET, हमारी पहचान</h2>
+  <p>
+    DIET Manjhanpur से जुड़ी शैक्षणिक जानकारी,
+    शिक्षक परिचय, विद्यार्थी जीवन और यादगार अनुभवों
+    का एक डिजिटल मंच।
+  </p>
+  <a href="#about">संस्थान के बारे में जानें</a>
+  <a href="#students">विद्यार्थियों की सूची देखें</a>
+</div>
 
-  <section>
-    <h2>Teachers & Academic Activities</h2>
-    <p>
-      शिक्षकों के शैक्षिक योगदान, व्याख्यान,
-      प्रशिक्षण कार्यक्रम और संस्थान की गतिविधियों
-      से संबंधित सत्यापित जानकारी यहाँ प्रकाशित की जाएगी।
-    </p>
-  </section>
+<main class="container">
 
-  <section>
-    <h2>The Batch of DIET Manjhanpur – 2024</h2>
-    <p>
-      अभिषेक यादव द्वारा लिखी गई यह पुस्तक
-      DIET Manjhanpur के विद्यार्थी जीवन और
-      यादगार अनुभवों को समर्पित है। जिसमें उन्होंने हर एक विद्यार्थी के बारे में लिखा एक सॉफ्टवेयर बनाया है ishi ♥️Ai जो सबके बारे में जानती है और यादों को समेट के जवाब देती है 
-    </p>
-    <a href="https://store.pothi.com/book/abhishek-yadav-the-batch-of-diet-manjhanpur-2024/"
-       target="_blank" rel="noopener noreferrer">
-      पुस्तक देखें
-    </a>
-  </section>
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About DIET Manjhanpur</h2>
 
-  <section>
-    <h2>About AY Media</h2>
+  <div class="card">
+    <h3>संस्थान का परिचय</h3>
     <p>
-      AY Media एक स्वतंत्र डिजिटल मीडिया और
-      डॉक्यूमेंटेशन प्लेटफॉर्म है।
-      इसका उद्देश्य शिक्षा, युवा विचारों और
-      सामाजिक गतिविधियों से जुड़ी जानकारी प्रस्तुत करना है।
+      जिला शिक्षा एवं प्रशिक्षण संस्थान (DIET),
+      मंझनपुर, जनपद कौशाम्बी से संबंधित इस डिजिटल पेज
+      का उद्देश्य संस्थान की उपलब्ध जानकारी को एक
+      स्थान पर व्यवस्थित रूप से प्रस्तुत करना है।
     </p>
-    <p>Founder: Abhishek Yadav</p>
-    <a href="index.html">AY Media Homepage</a>
-  </section>
+    <p>
+      इस मंच पर संस्थान के प्राचार्य, प्रवक्ताओं,
+      विद्यार्थियों, प्रशिक्षण गतिविधियों, कार्यक्रमों
+      और विद्यार्थी जीवन से जुड़े अनुभवों को स्थान दिया
+      गया है।
+    </p>
+    <p class="muted">
+      स्थापना वर्ष, आधिकारिक इतिहास, संपर्क विवरण और
+      अन्य संस्थागत तथ्यों को आधिकारिक पुष्टि के बाद
+      प्रकाशित किया जाएगा।
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>शिक्षा एवं प्रशिक्षण</h3>
+      <p>शिक्षक-प्रशिक्षण और शैक्षणिक गतिविधियों से जुड़ी जानकारी।</p>
+    </div>
+    <div class="card">
+      <h3>शिक्षक समुदाय</h3>
+      <p>प्राचार्य और संस्थान के प्रवक्ताओं का परिचय।</p>
+    </div>
+    <div class="card">
+      <h3>विद्यार्थी समुदाय</h3>
+      <p>बैच 2024 के विद्यार्थियों की नामावली और अनुभव।</p>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT LIFE -->
+<section id="student-life">
+  <h2 class="section-title">Student Life – विद्यार्थी जीवन</h2>
+
+  <div class="card">
+    <h3>DIET की यादगार यात्रा</h3>
+    <p>
+      विद्यार्थी जीवन केवल कक्षाओं और प्रशिक्षण तक
+      सीमित नहीं होता। मित्रता, सामूहिक गतिविधियाँ,
+      सांस्कृतिक आयोजन, शिक्षक-विद्यार्थी संवाद और
+      छोटी-छोटी यादें इस यात्रा को विशेष बनाती हैं।
+    </p>
+    <p>
+      इस सेक्शन में DIET Manjhanpur के बैच 2024 से
+      जुड़े अनुभवों और गतिविधियों को संकलित किया जाएगा।
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card event-card">
+      <h3>प्रार्थना सभा</h3>
+      <p>प्रार्थना, समाचार, विचार और विद्यार्थियों के वक्तव्य।</p>
+    </div>
+
+    <div class="card event-card">
+      <h3>Summer Camp</h3>
+      <p>
+        विभिन्न राज्यों की संस्कृति, भाषा, वेशभूषा
+        और खान-पान से जुड़ी गतिविधियाँ।
+      </p>
+    </div>
+
+    <div class="card event-card">
+      <h3>Teacher's Day</h3>
+      <p>शिक्षकों के सम्मान, प्रस्तुतियों और सामूहिक आयोजन की यादें।</p>
+    </div>
+
+    <div class="card event-card">
+      <h3>Mussoorie Trip</h3>
+      <p>शैक्षणिक यात्रा और साथियों के साथ बिताए गए अनुभव।</p>
+    </div>
+
+    <div class="card event-card">
+      <h3>मित्रता और सहयोग</h3>
+      <p>साथियों के बीच सहयोग, सीखने और साझा अनुभवों की कहानी।</p>
+    </div>
+
+    <div class="card event-card">
+      <h3>कक्षा और प्रशिक्षण</h3>
+      <p>अध्ययन, शिक्षण-अभ्यास और प्रशिक्षण से जुड़े अनुभव।</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPAL -->
+<section id="principal">
+  <h2 class="section-title">Principal Profile – प्राचार्य</h2>
+
+  <div class="card">
+    <img
+      src="./principal-abhishek-photo.jpg"
+      alt="सुश्री निधि शुक्ला मैम के साथ अभिषेक यादव"
+      class="principal-photo"
+      onerror="this.style.display='none';document.getElementById('photoMissing').style.display='block';"
+    >
+
+    <div id="photoMissing" class="photo-placeholder" style="display:none">
+      <p>प्राचार्य मैम के साथ आपकी तस्वीर यहाँ दिखाई देगी।</p>
+      <p>फोटो को principal-abhishek-photo.jpg नाम से अपलोड करें।</p>
+    </div>
+
+    <h3 style="text-align:center">सुश्री निधि शुक्ला</h3>
+    <p style="text-align:center">उप शिक्षा निदेशक एवं प्राचार्य</p>
+    <p style="text-align:center">DIET Manjhanpur, Kaushambi</p>
+
+    <p class="muted" style="text-align:center">
+      प्राचार्य सुश्री निधि शुक्ला मैम के साथ
+      अभिषेक यादव की साझा तस्वीर।
+    </p>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <h2 class="section-title">Our Teachers & Lecturers</h2>
+
+  <div class="card">
+    <p>
+      उपलब्ध पुस्तक और निर्देशिका में दिए गए विवरण के
+      आधार पर प्राचार्य के अतिरिक्त 13 प्रवक्ताओं के नाम।
+      विस्तृत परिचय और विषय संबंधी जानकारी सत्यापन के
+      बाद जोड़ी जाएगी।
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="teacher-card"><h3>डॉ. अनामिका सिंह</h3></div>
+    <div class="teacher-card"><h3>सुश्री शबनम सिद्दीकी</h3></div>
+    <div class="teacher-card"><h3>श्री सुरेश चंद्र मिश्रा</h3></div>
+    <div class="teacher-card"><h3>डॉ. राजेंद्र भारती</h3></div>
+    <div class="teacher-card"><h3>डॉ. प्रमोद कुमार सेठ</h3></div>
+    <div class="teacher-card"><h3>श्री कौशलेंद्र मिश्रा</h3></div>
+    <div class="teacher-card"><h3>डॉ. दिनेश कुमार यादव</h3><p>प्रवक्ता (हिंदी)</p></div>
+    <div class="teacher-card"><h3>श्री धीरज कुमार यादव</h3></div>
+    <div class="teacher-card"><h3>डॉ. देवेश सिंह यादव</h3></div>
+    <div class="teacher-card"><h3>श्री शबीह मुस्तफा</h3></div>
+    <div class="teacher-card"><h3>डॉ. संदीप तिवारी</h3></div>
+    <div class="teacher-card"><h3>डॉ. नरेंद्र कुमार</h3></div>
+    <div class="teacher-card"><h3>डॉ. देवेंद्र मिश्रा</h3></div>
+  </div>
+</section>
+
+<!-- STUDENT DIRECTORY -->
+<section id="students">
+  <h2 class="section-title">Student Directory – विद्यार्थी निर्देशिका</h2>
+
+  <div class="card">
+    <h3>THE BATCH OF DIET MANJHANPUR – 2024</h3>
+    <p>
+      पुस्तक में प्रकाशित बैच 2024 के विद्यार्थियों की
+      नामावली। नीचे दिए गए सर्च बॉक्स में नाम लिखकर
+      विद्यार्थी को खोज सकते हैं।
+    </p>
+
+    <p class="student-count">
+      कुल विद्यार्थी: <span id="totalStudents">177</span>
+    </p>
+
+    <input
+      type="search"
+      id="studentSearch"
+      placeholder="विद्यार्थी का नाम खोजें..."
+      oninput="searchStudents()"
+      aria-label="विद्यार्थी का नाम खोजें"
+    >
+
+    <p id="searchResult" class="muted">177 विद्यार्थियों की सूची</p>
+    <ol id="studentList" class="student-list"></ol>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <h2 class="section-title">Events & Activities</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>शैक्षणिक गतिविधियाँ</h3>
+      <p>कक्षा, प्रशिक्षण और शिक्षण-अभ्यास से जुड़े कार्यक्रम।</p>
+    </div>
+    <div class="card">
+      <h3>सांस्कृतिक आयोजन</h3>
+      <p>सांस्कृतिक प्रस्तुतियाँ और सामूहिक गतिविधियाँ।</p>
+    </div>
+    <div class="card">
+      <h3>विशेष कार्यक्रम</h3>
+      <p>संस्थान के महत्वपूर्ण आयोजनों का विवरण।</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+  <h2 class="section-title">Books by Abhishek Yadav</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>युवा जोश</h3>
+      <p>युवा भारत की आवाज़</p>
+      <p class="muted">लेखक: अभिषेक यादव</p>
+      <a class="book-link"
+         href="https://store.pothi.com/book/%E0%A4%85%E0%A4%AD%E0%A4%B7%E0%A5%87%E0%A4%95-%E0%A4%AF%E0%A4%BE%E0%A4%A6%E0%A4%B5-%E0%A4%AF%E0%A5%81%E0%A4%B5%E0%A4%BE-%E0%A4%9C%E0%A5%8B%E0%A4%B6/"
+         target="_blank" rel="noopener">
+        पुस्तक देखें
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>THE BATCH OF DIET MANJHANPUR – 2024</h3>
+      <p>DIET Manjhanpur के विद्यार्थी जीवन और यादों पर आधारित पुस्तक।</p>
+      <p class="muted">लेखक: अभिषेक यादव</p>
+      <a class="book-link"
+         href="https://store.pothi.com/book/abhishek-yadav-the-batch-of-diet-manjhanpur-2024/"
+         target="_blank" rel="noopener">
+        पुस्तक देखें
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 class="section-title">Photo Gallery – तस्वीरें</h2>
+
+  <div class="gallery-note">
+    <h3>DIET Manjhanpur Memories</h3>
+    <p>
+      यहाँ संस्थान के कार्यक्रमों, कक्षाओं, यात्राओं,
+      शिक्षकों और विद्यार्थियों की अनुमति-प्राप्त
+      तस्वीरें जोड़ी जाएँगी।
+    </p>
+    <p>
+      फोटो गैलरी का विस्तार तस्वीरें अपलोड होने पर किया जाएगा।
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT AUTHOR -->
+<section id="author">
+  <h2 class="section-title">About the Author</h2>
+
+  <div class="card">
+    <h3>अभिषेक यादव</h3>
+    <p>
+      अभिषेक यादव लेखक और AY Media के संस्थापक हैं।
+      उन्होंने DIET Manjhanpur के विद्यार्थी जीवन,
+      अनुभवों और यादों को पुस्तक
+      "The Batch of DIET Manjhanpur – 2024"
+      के माध्यम से संकलित किया है।उनके लिए दोस्ती का मतलब एक नया जीवन उनकी एक लाइन जो अक्सर सुनने को मिलती "you call them friends... पर मेरे लिए भाई है "दोस्ती और दोस्त सबसे ऊपर रखते है
+    </p>
+    <p class="muted">
+      यह डिजिटल पेज संस्थान से जुड़ी उपलब्ध जानकारी
+      और विद्यार्थी अनुभवों को व्यवस्थित रूप से प्रस्तुत
+      करने का प्रयास है।
+    </p>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  © 2026 AY Media | Abhishek Yadav
+  <p><strong>AY MEDIA</strong></p>
+  <p>DIET Manjhanpur | Kaushambi, Uttar Pradesh</p>
+  <p>Ideas. People. The Future.</p>
+  <p>Created by Abhishek Yadav</p>
+  <p class="muted">
+    यह AY Media का स्वतंत्र सूचना एवं विद्यार्थी-अनुभव मंच है।
+    यह संस्थान की आधिकारिक वेबसाइट होने का दावा करता है 
+  </p>
 </footer>
+
+<a class="back-top" href="#top" aria-label="ऊपर जाएँ">↑</a>
+
+<script>
+const students = [
+"Abhilash Kumar",
+"Abhilasha Tiwari",
+"Abhishek Yadav",
+"Aditi Sharma",
+"Ajay Kesharwani",
+"Ajay Kumar",
+"Akanksha Devi",
+"Akanksha Diwakar",
+"Akanksha Ravat",
+"Akanksha Singh",
+"Akilesh Chaudhary",
+"Akshita Singh",
+"Amar Singh",
+"Amarjeet",
+"Amit Kumar Mishra",
+"Amit Singh",
+"Amit Singh",
+"Ana Habib",
+"Anamika",
+"Anamika Singh",
+"Ananya Singh",
+"Aneeta Vishwakarma",
+"Anjali Maurya",
+"Anoop Singh",
+"Anshika Singh",
+"Anubhav Mishra",
+"Anuj Dwivedi",
+"Anurag Pandey",
+"Anurag Singh",
+"Anuruddha Kumar Pal",
+"Anusha Yadav",
+"Aravind Kumar Soni",
+"Asheesh Singh",
+"Ashish Kumar",
+"Ashutosh Singh",
+"Ashvanee Singh",
+"Astha Singh",
+"Atul Singh",
+"Avishkar Pandey",
+"Chinmay Singh",
+"Deeksha Singh",
+"Deep Chandra",
+"Deepak Kumar Verma",
+"Deepak Singh",
+"Deepanjali Verma",
+"Deepanshu Yadav",
+"Deepika Devi",
+"Diksha Chaturvedi",
+"Dinker Tripathi",
+"Divya Singh",
+"Garima Singh",
+"Himanshu Kushwaha",
+"Hrishabh Singh",
+"Jay Bhan",
+"Jaya Singh",
+"Jaysika Shukla",
+"Jigyasa Singh",
+"Jitendra Kumar Mishra",
+"Jitendra Yadav",
+"Jyoti Devi",
+"Kaushal Kumar",
+"Kaynat Khan",
+"Khushabu Singh",
+"Km Sheelu Sharma",
+"Km Vidyavati Devi",
+"Komal Devi",
+"Kuldeep Singh",
+"Laiba Arzish",
+"Lakshmi Devi",
+"Lavlesh Singh",
+"Laxmi Devi",
+"Madhu Devi",
+"Madhu Devi",
+"Manish Singh",
+"Manish Twari",
+"Mansi Agrahari",
+"Mansi Sahu",
+"Mansi Singh",
+"Mohammad Eesha Varish",
+"Mohit Singh",
+"Mohit Singh",
+"Monam Mishra",
+"Monika Singh",
+"Nainsu Kesharvani",
+"Namita Devi",
+"Namita Pathak",
+"Naziya Begam",
+"Neelu Devi",
+"Neelu Kumar",
+"Neelu Pal",
+"Neha Sahu",
+"Nikita Yadav",
+"Nisha Singh",
+"Niteesh Kumar Yadav",
+"Nrapendra Kumar",
+"Om Chandra",
+"Pankaj Kaithwas",
+"Parul Singh",
+"Pawani Vaishya",
+"Payal Devi",
+"Pooja Devi",
+"Pooja Pal",
+"Pooja Singh",
+"Prachi Singh",
+"Pradeep Singh",
+"Prashant Singh",
+"Pratibha Singh",
+"Pratishtha Sharma",
+"Praveen Kumar Gupta",
+"Preeti Yadav",
+"Prince Kesharwani",
+"Princi Singh",
+"Priti Bhartiy",
+"Pritu Singh",
+"Priyanka Devi",
+"Priyanshi Shukla",
+"Raghuvendra Kumar Bhartiya",
+"Raj Narayan",
+"Raj Tiwari",
+"Raja Singh",
+"Rama Dwivedi",
+"Ramneek Mishra",
+"Ran Jeet Kumar",
+"Ranjana Devi",
+"Rashmi Singh",
+"Ravi Singh",
+"Rekha Devi",
+"Rishabh Mishra",
+"Rishabh Singh",
+"Riya Agrahari",
+"Rohit Singh",
+"Rudresh Sahu",
+"Sakshi Dubey",
+"Sandeepa Bharti",
+"Sandhya Devi",
+"Sandhya Kashyap",
+"Sanjali Singh",
+"Santosh Kumar",
+"Sapana Devi",
+"Sarika Singh",
+"Saurabh Kumar",
+"Saurabh Kumar",
+"Shailaja Diwakar",
+"Shakshi Pathak",
+"Shalini",
+"Shaurabh Kesharwani",
+"Shinu Singh",
+"Shiv Das",
+"Shivam Singh",
+"Shivani",
+"Shivani Singh",
+"Shivanshi",
+"Shravan Vishwakarma",
+"Shruti Tripathi",
+"Shubham Shukla",
+"Shubham Singh",
+"Shubham Singh",
+"Shweta Singh",
+"Simran Sonkar",
+"Sneha Devi",
+"Sneha Tripathi",
+"Subhadra Devi",
+"Sudheer Kumar",
+"Sudhir Singh",
+"Sujeet Kumar",
+"Suman Chaudhary",
+"Suneeta Sahu",
+"Suraj Singh",
+"Sushant Kotarya",
+"Swati Singh",
+"Tanisha Kakkad",
+"Ujala Singh",
+"Upasna Kumari",
+"Vijay Kumar",
+"Vikash Kumar",
+"Vinita Devi",
+"Vivek Sonkar"
+];
+
+const studentList = document.getElementById("studentList");
+const searchInput = document.getElementById("studentSearch");
+const searchResult = document.getElementById("searchResult");
+
+function displayStudents(query = "") {
+  studentList.innerHTML = "";
+
+  const filtered = students
+    .map((name, index) => ({name, index}))
+    .filter(student =>
+      student.name.toLowerCase().includes(query.toLowerCase())
+    );
+
+  filtered.forEach(student => {
+    const li = document.createElement("li");
+
+    const number = document.createElement("span");
+    number.className = "student-number";
+    number.textContent = String(student.index + 1).padStart(3, "0");
+
+    li.appendChild(number);
+    li.appendChild(document.createTextNode(student.name));
+    studentList.appendChild(li);
+  });
+
+  searchResult.textContent =
+    query
+      ? "खोज में मिले विद्यार्थी: " + filtered.length
+      : "कुल विद्यार्थी: " + students.length;
+
+  if (filtered.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "कोई विद्यार्थी नहीं मिला।";
+    studentList.appendChild(li);
+  }
+}
+
+function searchStudents() {
+  displayStudents(searchInput.value.trim());
+}
+
+document.getElementById("totalStudents").textContent = students.length;
+displayStudents();
+</script>
+
 </body>
 </html>
