@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AY Media | My Universe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#050816;
+ color:white;
+ font-family:Poppins,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+ background-image:
+ radial-gradient(circle at 15% 20%,#22205a 0,transparent 35%),
+ radial-gradient(circle at 85% 70%,#40134d 0,transparent 35%);
+}
+
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #ffffff18;
+}
+
+.logo{
+ font-family:Orbitron;
+ font-size:23px;
+ color:#e5c5ff;
+ letter-spacing:2px;
+}
+
+.logo span{color:#00eaff}
+
+button{
+ border:1px solid #ffffff30;
+ background:#ffffff10;
+ color:white;
+ padding:10px 16px;
+ border-radius:12px;
+ cursor:pointer;
+ font-family:inherit;
+}
+
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:22px 15px;
+}
+
+.hero{
+ position:relative;
+ border:1px solid #ffffff25;
+ border-radius:25px;
+ padding:25px 18px;
+ background:linear-gradient(135deg,#191a3b,#10132b,#29143c);
+ box-shadow:0 15px 60px #0009;
+ overflow:hidden;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:250px;height:250px;
+ background:#8c52ff;
+ filter:blur(100px);
+ opacity:.3;
+ right:-80px;top:-80px;
+}
+
+.avatar{
+ width:115px;height:115px;
+ border-radius:50%;
+ border:3px solid #00eaff;
+ object-fit:cover;
+ background:#252746;
+ box-shadow:0 0 30px #00eaff55;
+}
+
+.profile-top{
+ display:flex;
+ gap:20px;
+ align-items:center;
+ position:relative;
+}
+
+.name{
+ font-size:24px;
+ font-weight:700;
+}
+
+.username{color:#a6b5d5;font-size:13px}
+
+.verified{color:#00eaff}
+
+.bio{
+ margin-top:20px;
+ color:#c6cce0;
+ line-height:1.7;
+ font-size:14px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ margin-top:22px;
+ text-align:center;
+ gap:10px;
+}
+
+.stat{
+ background:#ffffff0c;
+ padding:13px 5px;
+ border-radius:14px;
+}
+
+.stat strong{
+ display:block;
+ font-size:21px;
+ color:#00eaff;
+}
+
+.stat span{font-size:11px;color:#aaa}
+
+.actions{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+ flex-wrap:wrap;
+}
+
+.primary{
+ background:linear-gradient(100deg,#00c8ff,#7657ff);
+ border:0;
+ font-weight:bold;
+}
+
+.section-title{
+ font-family:Orbitron;
+ font-size:16px;
+ margin:30px 0 15px;
+ color:#b9dfff;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+
+.card{
+ background:linear-gradient(145deg,#171b35,#101326);
+ border:1px solid #ffffff18;
+ border-radius:18px;
+ padding:18px;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#00eaff;
+ box-shadow:0 8px 25px #00eaff20;
+}
+
+.card .emoji{font-size:28px}
+.card h3{font-size:14px;margin:9px 0}
+.card p{font-size:12px;color:#aab1c9;line-height:1.6}
+
+.tags{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:12px;
+}
+
+.tag{
+ padding:7px 12px;
+ border-radius:30px;
+ background:#ffffff12;
+ font-size:11px;
+ border:1px solid #ffffff17;
+}
+
+.music{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
+.play{
+ background:#00d9ff;
+ color:#07101b;
+ border:0;
+ border-radius:50%;
+ width:42px;height:42px;
+}
+
+.progress{
+ height:4px;
+ background:#ffffff25;
+ margin-top:10px;
+ border-radius:10px;
+}
+
+.progress span{
+ display:block;
+ width:60%;
+ height:100%;
+ background:#00eaff;
+ border-radius:10px;
+}
+
+footer{
+ text-align:center;
+ padding:35px 10px;
+ color:#78849e;
+ font-size:11px;
+}
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000c;
+ z-index:10;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.modal-content{
+ background:#141a32;
+ border:1px solid #00dfff55;
+ border-radius:20px;
+ padding:22px;
+ width:100%;
+ max-width:420px;
+}
+
+.modal input,.modal textarea{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ background:#090e20;
+ border:1px solid #ffffff25;
+ color:white;
+ border-radius:10px;
+ font-family:inherit;
+}
+
+.modal textarea{resize:vertical}
+.close{float:right}
+
+@media(max-width:500px){
+ .grid{grid-template-columns:1fr 1fr}
+ .profile-top{align-items:center}
+ .avatar{width:85px;height:85px}
+ .name{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">AY <span>MEDIA</span></div>
+ <button onclick="location.href='hub.html'">⌂ Home</button>
+</header>
+
+<main class="container">
+
+<section class="hero">
+
+ <div class="profile-top">
+  <img class="avatar" id="avatar"
+   src="https://placehold.co/200x200/171b35/00eaff?text=AY">
+
+  <div>
+   <div class="name" id="displayName">
+    AY Explorer <span class="verified">✦</span>
+   </div>
+   <div class="username" id="username">@ay_explorer</div>
+   <div style="margin-top:9px;font-size:11px;color:#00eaff">
+    ◈ MEMBER OF AY UNIVERSE
+   </div>
+  </div>
+ </div>
+
+ <p class="bio" id="bio">
+  Creating memories, exploring ideas and connecting people.
+  Welcome to my universe! 🚀
+ </p>
+
+ <div class="stats">
+  <div class="stat"><strong id="posts">0</strong><span>POSTS</span></div>
+  <div class="stat"><strong id="followers">0</strong><span>FOLLOWERS</span></div>
+  <div class="stat"><strong id="following">0</strong><span>FOLLOWING</span></div>
+ </div>
+
+ <div class="actions">
+  <button class="primary" onclick="openEdit()">✏️ Edit Profile</button>
+  <button onclick="shareProfile()">↗ Share Profile</button>
+ </div>
+
+</section>
+
+<h2 class="section-title">✦ MY PERSONALITY UNIVERSE</h2>
+
+<div class="grid">
+
+ <div class="card">
+  <div class="emoji">🎵</div>
+  <h3>Music Galaxy</h3>
+  <p id="music">My favourite music and vibes.</p>
+ </div>
+
+ <div class="card">
+  <div class="emoji">🎮</div>
+  <h3>Gaming World</h3>
+  <p id="gaming">Games, challenges and adventures.</p>
+ </div>
+
+ <div class="card">
+  <div class="emoji">🧳</div>
+  <h3>Travel Stories</h3>
+  <p id="travel">Exploring new places and cultures.</p>
+ </div>
+
+ <div class="card">
+  <div class="emoji">🤝</div>
+  <h3>Yari Circle</h3>
+  <p id="friends">Friends make every journey special.</p>
+ </div>
+
+ <div class="card">
+  <div class="emoji">🎨</div>
+  <h3>My Interests</h3>
+  <p id="interests">Creativity, learning and innovation.</p>
+ </div>
+
+ <div class="card">
+  <div class="emoji">🏆</div>
+  <h3>Achievements</h3>
+  <p id="achievements">Every milestone tells a story.</p>
+ </div>
+
+</div>
+
+<h2 class="section-title">🎧 MY SOUNDTRACK</h2>
+
+<div class="card music">
+ <button class="play" onclick="musicMessage()">▶</button>
+ <div style="flex:1">
+  <strong id="song">My Favourite Song</strong>
+  <p style="font-size:11px;color:#aaa">My personal music choice</p>
+  <div class="progress"><span></span></div>
+ </div>
+</div>
+
+<h2 class="section-title">🌌 MY INTEREST BADGES</h2>
+
+<div class="card">
+ <div class="tags">
+  <span class="tag">🚀 Explorer</span>
+  <span class="tag">📚 Reader</span>
+  <span class="tag">🎤 Creator</span>
+  <span class="tag">🤝 Friendly</span>
+  <span class="tag">💡 Thinker</span>
+ </div>
+</div>
+
+</main>
+
+<footer>
+ AY MEDIA © 2026 · YOUR IDENTITY. YOUR UNIVERSE.
+</footer>
+
+<div class="modal" id="editModal">
+ <div class="modal-content">
+  <button class="close" onclick="closeEdit()">✕</button>
+  <h3 style="margin-bottom:15px">✦ Customize Your Universe</h3>
+
+  <input id="editName" placeholder="Your name">
+  <input id="editUsername" placeholder="Username">
+  <input id="editPhoto" placeholder="Profile photo URL">
+  <textarea id="editBio" placeholder="Write your bio"></textarea>
+  <input id="editMusic" placeholder="Music taste">
+  <input id="editGaming" placeholder="Gaming interests">
+  <input id="editTravel" placeholder="Travel stories">
+  <input id="editFriends" placeholder="Yari circle">
+  <input id="editInterests" placeholder="Your interests">
+  <input id="editAchievements" placeholder="Achievements">
+
+  <button class="primary" style="width:100%;margin-top:10px"
+   onclick="saveProfile()">SAVE PROFILE</button>
+ </div>
+</div>
+
+<script>
+const fields = [
+ 'Name','Username','Photo','Bio','Music',
+ 'Gaming','Travel','Friends','Interests','Achievements'
+];
+
+function loadProfile(){
+ const data=JSON.parse(localStorage.getItem('ayProfile')||'{}');
+
+ const mapping={
+  Name:'displayName',
+  Username:'username',
+  Photo:'avatar',
+  Bio:'bio',
+  Music:'music',
+  Gaming:'gaming',
+  Travel:'travel',
+  Friends:'friends',
+  Interests:'interests',
+  Achievements:'achievements'
+ };
+
+ fields.forEach(key=>{
+  if(!data[key])return;
+  const el=document.getElementById(mapping[key]);
+  if(key==='Photo')el.src=data[key];
+  else el.textContent=key==='Name'?data[key]+' ✦':key==='Username'?'@'+data[key]:data[key];
+ });
+}
+
+function openEdit(){
+ const data=JSON.parse(localStorage.getItem('ayProfile')||'{}');
+ fields.forEach(key=>{
+  document.getElementById('edit'+key).value=data[key]||'';
+ });
+ document.getElementById('editModal').style.display='flex';
+}
+
+function closeEdit(){
+ document.getElementById('editModal').style.display='none';
+}
+
+function saveProfile(){
+ const data={};
+ fields.forEach(key=>{
+  data[key]=document.getElementById('edit'+key).value.trim();
+ });
+
+ if(data.Photo && !/^https?:\/\//i.test(data.Photo)){
+  alert('Please enter a valid image URL.');
+  return;
+ }
+
+ try{
+  localStorage.setItem('ayProfile',JSON.stringify(data));
+ }catch(e){
+  alert('Could not save profile.');
+  return;
+ }
+
+ loadProfile();
+ closeEdit();
+ alert('Profile updated successfully!');
+}
+
+function shareProfile(){
+ if(navigator.share){
+  navigator.share({title:'My AY Media Profile',url:location.href});
+ }else{
+  navigator.clipboard.writeText(location.href);
+  alert('Profile link copied!');
+ }
+}
+
+function musicMessage(){
+ alert('Your music player will be connected in the next update.');
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>
