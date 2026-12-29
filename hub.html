@@ -1,46 +1,278 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <title>AY Media | Your Digital Hub</title>
-  <link rel="stylesheet" href="hub.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+<title>AY Media | Your Universe</title>
+<link rel="stylesheet" href="hub.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">AY</span><span>AY <b>MEDIA</b><small>VOICE THAT ROARS</small></span></a>
-    <nav><a href="#feed">Feed</a><a href="#discover">Discover</a><a href="#about">About</a></nav>
-    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
-  </header>
-  <main class="layout">
-    <aside class="sidebar panel">
-      <div class="profile"><div class="avatar">AY</div><h2>Welcome to AY Media</h2><p>Ideas. People. The Future.</p></div>
-      <a class="side-link active" href="#feed">⌂ &nbsp; Home hub</a>
-      <a class="side-link" href="#discover">✦ &nbsp; Discover</a>
-      <a class="side-link" href="#create">＋ &nbsp; Create post</a>
-      <div class="side-note"><span class="dot"></span> Your digital community</div>
-    </aside>
-    <section class="main-column">
-      <section class="hero panel">
-        <div><p class="eyebrow">WELCOME TO THE NEXT CHAPTER</p><h1>One hub.<br><em>Many voices.</em></h1><p class="hero-copy">A home for ideas, stories, learning and community.</p><a class="gold-btn" href="#create">Create a post <span>↗</span></a></div>
-        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-monogram">AY<span>✦</span></div></div>
-      </section>
-      <section class="quick-grid" id="discover">
-        <a class="quick-card" href="#feed"><span>✦</span><b>Community</b><small>Share your ideas</small></a>
-        <a class="quick-card" href="#about"><span>▤</span><b>AY Knowledge</b><small>Learn and explore</small></a>
-        <a class="quick-card" href="#about"><span>✎</span><b>Books</b><small>Stories by Abhishek</small></a>
-        <a class="quick-card" href="#about"><span>◈</span><b>Ishi AI</b><small>Your AI corner</small></a>
-      </section>
-      <section class="composer panel" id="create">
-        <div class="section-heading"><div><p class="eyebrow">YOUR VOICE MATTERS</p><h2>Create something</h2></div><span class="tag">COMMUNITY</span></div>
-        <form id="postForm"><label for="postText">What's on your mind?</label><textarea id="postText" maxlength="600" placeholder="Share an idea, thought or update..." required></textarea><div class="compose-bottom"><small><span id="charCount">0</span>/600 characters</small><button class="gold-btn" type="submit">Publish post ↗</button></div></form>
-      </section>
-      <section class="feed-section" id="feed"><div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Latest voices</h2></div><span class="tag">DEMO FEED</span></div><div id="feedList" class="feed-list"></div></section>
-      <section class="about panel" id="about"><p class="eyebrow">BUILT FOR IDEAS</p><h2>Welcome to <em>AY Media.</em></h2><p>Discover a growing digital space for articles, books, learning and community conversations.</p><p class="muted">This is the first front-end preview. Sign-in, cloud database, uploads and Android packaging will be connected in the next development stage.</p></section>
-      <footer>© <span id="year"></span> AY Media · Ideas. People. The Future.</footer>
-    </section>
-  </main>
-  <script src="hub.js"></script>
+
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark">AY</span>
+    <span>AY <b>MEDIA</b><small>VOICE THAT ROARS</small></span>
+  </a>
+  <div class="top-actions">
+    <span id="accountStatus">AY MEDIA</span>
+    <button id="themeBtn" class="icon-btn">◐</button>
+  </div>
+</header>
+
+<div class="app-layout">
+
+<!-- DESKTOP SIDEBAR -->
+<aside class="sidebar panel">
+  <div class="profile-mini">
+    <div class="avatar" id="sideAvatar">AY</div>
+    <h3 id="sideName">Welcome Member</h3>
+    <p id="sideUsername">@aymember</p>
+  </div>
+
+  <nav class="side-menu">
+    <a class="side-link active" href="#home">⌂ <span>Home</span></a>
+    <a class="side-link" href="#feed">✦ <span>Explore Feed</span></a>
+    <a class="side-link" href="#profile">◉ <span>My Profile</span></a>
+    <a class="side-link" href="#friends">♧ <span>Friends</span></a>
+    <a class="side-link" href="#messages">✉ <span>Messages</span></a>
+    <a class="side-link" href="#community">◈ <span>Community</span></a>
+    <a class="side-link" href="#universe">✧ <span>My Universe</span></a>
+    <a class="side-link" href="#books">▤ <span>Books & Knowledge</span></a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <span class="online-dot"></span> Your digital universe
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-column">
+
+<!-- HOME -->
+<section class="hero panel" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO YOUR UNIVERSE</p>
+    <h1>Ideas.<br><em>People. Future.</em></h1>
+    <p class="hero-copy">
+      Your identity. Your people. Your world.
+      A new space to connect, create and express.
+    </p>
+    <a class="gold-btn" href="#create">Create Something ↗</a>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="hero-monogram">AY<span>✦</span></div>
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<section class="quick-grid">
+  <a class="quick-card" href="#friends">
+    <span>♧</span><b>Friends</b><small>People & connections</small>
+  </a>
+  <a class="quick-card" href="#messages">
+    <span>✉</span><b>Messages</b><small>Private conversations</small>
+  </a>
+  <a class="quick-card" href="#universe">
+    <span>♫</span><b>My Universe</b><small>Your interests</small>
+  </a>
+  <a class="quick-card" href="#community">
+    <span>◈</span><b>Community</b><small>Share your voice</small>
+  </a>
+</section>
+
+<!-- CREATE POST -->
+<section class="composer panel" id="create">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR VOICE MATTERS</p>
+      <h2>Create a Post</h2>
+    </div>
+    <span class="tag">CREATE</span>
+  </div>
+
+  <form id="postForm">
+    <label for="postText">What's on your mind?</label>
+    <textarea id="postText" maxlength="600"
+      placeholder="Share your thoughts, ideas and memories..."
+      required></textarea>
+    <div class="compose-bottom">
+      <small><span id="charCount">0</span>/600 characters</small>
+      <button class="gold-btn" type="submit">Publish ↗</button>
+    </div>
+  </form>
+</section>
+
+<!-- FEED -->
+<section class="feed-section" id="feed">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">THE COMMUNITY</p>
+      <h2>Latest Voices</h2>
+    </div>
+    <span class="tag">FEED</span>
+  </div>
+  <div id="feedList" class="feed-list">
+    <div class="empty">Loading your universe...</div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="content-section panel" id="profile">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR DIGITAL IDENTITY</p>
+      <h2>My Profile</h2>
+    </div>
+    <span class="tag">PROFILE</span>
+  </div>
+
+  <div class="profile-cover">
+    <div class="profile-avatar" id="profileAvatar">AY</div>
+  </div>
+
+  <h2 id="profileName">AY Media Member</h2>
+  <p id="profileUsername" class="muted">@aymember</p>
+  <p id="profileBio">Your story begins here.</p>
+
+  <div class="profile-details">
+    <div><small>Music</small><b id="profileMusic">Not added</b></div>
+    <div><small>Gaming</small><b id="profileGaming">Not added</b></div>
+    <div><small>Travel</small><b id="profileTravel">Not added</b></div>
+    <div><small>Interests</small><b id="profileInterests">Not added</b></div>
+  </div>
+
+  <a class="gold-btn" href="profile.html">Open Full Profile ↗</a>
+</section>
+
+<!-- FRIENDS -->
+<section class="content-section panel" id="friends">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR PEOPLE</p>
+      <h2>Friends & Connections</h2>
+    </div>
+    <span class="tag">FRIENDS</span>
+  </div>
+  <div class="feature-placeholder">
+    <div class="feature-icon">♧</div>
+    <h3>Your circle starts here</h3>
+    <p>Discover members, send friend requests and build your circle.</p>
+    <span class="coming-label">FRIENDS MODULE</span>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="content-section panel" id="messages">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">STAY CONNECTED</p>
+      <h2>Messages</h2>
+    </div>
+    <span class="tag">CHAT</span>
+  </div>
+  <div class="feature-placeholder">
+    <div class="feature-icon">✉</div>
+    <h3>Your conversations</h3>
+    <p>Private conversations with accepted friends will appear here.</p>
+    <a class="gold-btn" href="chat.html">Open Chat ↗</a>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="content-section panel" id="community">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">TOGETHER WE GROW</p>
+      <h2>Community</h2>
+    </div>
+    <span class="tag">COMMUNITY</span>
+  </div>
+  <div class="feature-placeholder">
+    <div class="feature-icon">◈</div>
+    <h3>One community. Many voices.</h3>
+    <p>Share knowledge, discuss ideas and discover new people.</p>
+  </div>
+</section>
+
+<!-- MY UNIVERSE -->
+<section class="content-section panel" id="universe">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">EXPRESS YOURSELF</p>
+      <h2>My Universe</h2>
+    </div>
+    <span class="tag">PERSONALITY</span>
+  </div>
+
+  <div class="universe-grid">
+    <div class="universe-card"><span>♫</span><b>Music</b><small>Your sound</small></div>
+    <div class="universe-card"><span>🎮</span><b>Gaming</b><small>Your game world</small></div>
+    <div class="universe-card"><span>✈</span><b>Travel</b><small>Your journeys</small></div>
+    <div class="universe-card"><span>♡</span><b>Yari</b><small>Your friendships</small></div>
+    <div class="universe-card"><span>✧</span><b>Interests</b><small>Your passions</small></div>
+    <div class="universe-card"><span>🏆</span><b>Achievements</b><small>Your milestones</small></div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section class="content-section panel" id="books">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">READ. THINK. GROW.</p>
+      <h2>Books & Knowledge</h2>
+    </div>
+    <span class="tag">LEARNING</span>
+  </div>
+
+  <div class="book-card">
+    <div class="book-symbol">AY</div>
+    <div>
+      <h3>युवा जोश</h3>
+      <p>युवा भारत की आवाज़</p>
+      <small>By Abhishek Yadav</small>
+      <br>
+      <a href="https://store.pothi.com/book/%E0%A4%85%E0%A4%AD%E0%A4%B7%E0%A5%87%E0%A4%95-%E0%A4%AF%E0%A4%BE%E0%A4%A6%E0%A4%B5-%E0%A4%AF%E0%A5%81%E0%A4%B5%E0%A4%BE-%E0%A4%9C%E0%A5%8B%E0%A4%B6/" target="_blank" rel="noopener">Explore Book ↗</a>
+    </div>
+  </div>
+
+  <div class="book-card">
+    <div class="book-symbol">DIET</div>
+    <div>
+      <h3>THE BATCH OF DIET MANJHANPUR -2024</h3>
+      <p>Memories, friendship and a journey.</p>
+      <small>By Abhishek Yadav</small>
+      <br>
+      <a href="https://store.pothi.com/book/abhishek-yadav-the-batch-of-diet-manjhanpur-2024/" target="_blank" rel="noopener">Explore Book ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about panel">
+  <p class="eyebrow">VOICE THAT ROARS</p>
+  <h2>Welcome to <em>AY Media.</em></h2>
+  <p>Ideas. People. The Future.</p>
+  <p class="muted">A digital universe built for creativity, connection and expression.</p>
+</section>
+
+<footer>© <span id="year"></span> AY Media · All rights reserved.</footer>
+
+</main>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <a href="#home"><span>⌂</span><small>Home</small></a>
+  <a href="#feed"><span>✦</span><small>Feed</small></a>
+  <a href="#friends"><span>♧</span><small>Friends</small></a>
+  <a href="#messages"><span>✉</span><small>Chat</small></a>
+  <a href="#profile"><span>◉</span><small>Profile</small></a>
+</nav>
+
+<script src="hub.js"></script>
 </body>
 </html>
