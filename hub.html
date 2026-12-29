@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>AY Media | Your Digital Hub</title>
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">AY</span><span>AY <b>MEDIA</b><small>VOICE THAT ROARS</small></span></a>
+    <nav><a href="#feed">Feed</a><a href="#discover">Discover</a><a href="#about">About</a></nav>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+  </header>
+  <main class="layout">
+    <aside class="sidebar panel">
+      <div class="profile"><div class="avatar">AY</div><h2>Welcome to AY Media</h2><p>Ideas. People. The Future.</p></div>
+      <a class="side-link active" href="#feed">⌂ &nbsp; Home hub</a>
+      <a class="side-link" href="#discover">✦ &nbsp; Discover</a>
+      <a class="side-link" href="#create">＋ &nbsp; Create post</a>
+      <div class="side-note"><span class="dot"></span> Your digital community</div>
+    </aside>
+    <section class="main-column">
+      <section class="hero panel">
+        <div><p class="eyebrow">WELCOME TO THE NEXT CHAPTER</p><h1>One hub.<br><em>Many voices.</em></h1><p class="hero-copy">A home for ideas, stories, learning and community.</p><a class="gold-btn" href="#create">Create a post <span>↗</span></a></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-monogram">AY<span>✦</span></div></div>
+      </section>
+      <section class="quick-grid" id="discover">
+        <a class="quick-card" href="#feed"><span>✦</span><b>Community</b><small>Share your ideas</small></a>
+        <a class="quick-card" href="#about"><span>▤</span><b>AY Knowledge</b><small>Learn and explore</small></a>
+        <a class="quick-card" href="#about"><span>✎</span><b>Books</b><small>Stories by Abhishek</small></a>
+        <a class="quick-card" href="#about"><span>◈</span><b>Ishi AI</b><small>Your AI corner</small></a>
+      </section>
+      <section class="composer panel" id="create">
+        <div class="section-heading"><div><p class="eyebrow">YOUR VOICE MATTERS</p><h2>Create something</h2></div><span class="tag">COMMUNITY</span></div>
+        <form id="postForm"><label for="postText">What's on your mind?</label><textarea id="postText" maxlength="600" placeholder="Share an idea, thought or update..." required></textarea><div class="compose-bottom"><small><span id="charCount">0</span>/600 characters</small><button class="gold-btn" type="submit">Publish post ↗</button></div></form>
+      </section>
+      <section class="feed-section" id="feed"><div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Latest voices</h2></div><span class="tag">DEMO FEED</span></div><div id="feedList" class="feed-list"></div></section>
+      <section class="about panel" id="about"><p class="eyebrow">BUILT FOR IDEAS</p><h2>Welcome to <em>AY Media.</em></h2><p>Discover a growing digital space for articles, books, learning and community conversations.</p><p class="muted">This is the first front-end preview. Sign-in, cloud database, uploads and Android packaging will be connected in the next development stage.</p></section>
+      <footer>© <span id="year"></span> AY Media · Ideas. People. The Future.</footer>
+    </section>
+  </main>
+  <script src="hub.js"></script>
+</body>
+</html>
