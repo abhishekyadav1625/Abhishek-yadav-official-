@@ -403,86 +403,276 @@ footer{
  </div>
 </div>
 
-<script>
+
+<script type="module">
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDolF__Pg5hKMUk8bqkilt37OWocEuyD2g",
+  authDomain: "abhishek-yadav-platform.firebaseapp.com",
+  projectId: "abhishek-yadav-platform",
+  storageBucket: "abhishek-yadav-platform.firebasestorage.app",
+  messagingSenderId: "946560964126",
+  appId: "1:946560964126:web:789fe9466a59f17c75400f"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let profileData = {};
+let profileOwner = null;
+
 const fields = [
- 'Name','Username','Photo','Bio','Music',
- 'Gaming','Travel','Friends','Interests','Achievements'
+  "Name", "Username", "Photo", "Bio", "Music",
+  "Gaming", "Travel", "Friends", "Interests", "Achievements"
 ];
 
-function loadProfile(){
- const data=JSON.parse(localStorage.getItem('ayProfile')||'{}');
+const mapping = {
+  Name: "name",
+  Username: "username",
+  Photo: "photoURL",
+  Bio: "bio",
+  Music: "music",
+  Gaming: "gaming",
+  Travel: "travel",
+  Friends: "friends",
+  Interests: "interests",
+  Achievements: "achievements"
+};
 
- const mapping={
-  Name:'displayName',
-  Username:'username',
-  Photo:'avatar',
-  Bio:'bio',
-  Music:'music',
-  Gaming:'gaming',
-  Travel:'travel',
-  Friends:'friends',
-  Interests:'interests',
-  Achievements:'achievements'
- };
+const defaults = {
+  bio: "Creating memories, exploring ideas and connecting people. Welcome to my universe! 🚀",
+  photoURL: "",
+  music: "My favourite music and vibes.",
+  gaming: "Games, challenges and adventures.",
+  travel: "Exploring new places and cultures.",
+  friends: "Friends make every journey special.",
+  interests: "Creativity, learning and innovation.",
+  achievements: "Every milestone tells a story."
+};
 
- fields.forEach(key=>{
-  if(!data[key])return;
-  const el=document.getElementById(mapping[key]);
-  if(key==='Photo')el.src=data[key];
-  else el.textContent=key==='Name'?data[key]+' ✦':key==='Username'?'@'+data[key]:data[key];
- });
+function showValue(value) {
+  if (Array.isArray(value)) return value.join(", ");
+  return value || "";
 }
 
-function openEdit(){
- const data=JSON.parse(localStorage.getItem('ayProfile')||'{}');
- fields.forEach(key=>{
-  document.getElementById('edit'+key).value=data[key]||'';
- });
- document.getElementById('editModal').style.display='flex';
+function usernameFromEmail(email, uid) {
+  const base = (email || "member")
+    .split("@")[0]
+    .toLowerCase()
+    .replace(/[^a-z0-9_]/g, "") || "member";
+
+  return base + "_" + uid.slice(-5);
 }
 
-function closeEdit(){
- document.getElementById('editModal').style.display='none';
+async function ensureProfile(user) {
+  const ref = doc(db, "users", user.uid);
+  const snapshot = await getDoc(ref);
+
+  if (snapshot.exists()) return snapshot.data();
+
+  const data = {
+    uid: user.uid,
+    name: user.displayName || "AY Media Member",
+    email: user.email || "",
+    username: usernameFromEmail(user.email, user.uid),
+    ...defaults,
+    interests: [],
+    achievements: [],
+    friends: "",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+
+  await setDoc(ref, data);
+  return data;
 }
 
-function saveProfile(){
- const data={};
- fields.forEach(key=>{
-  data[key]=document.getElementById('edit'+key).value.trim();
- });
+function renderProfile(data) {
+  profileData = data;
 
- if(data.Photo && !/^https?:\/\//i.test(data.Photo)){
-  alert('Please enter a valid image URL.');
-  return;
- }
+  document.getElementById("displayName").textContent =
+    showValue(data.name) + " ✦";
 
- try{
-  localStorage.setItem('ayProfile',JSON.stringify(data));
- }catch(e){
-  alert('Could not save profile.');
-  return;
- }
+  document.getElementById("username").textContent =
+    "@" + showValue(data.username);
 
- loadProfile();
- closeEdit();
- alert('Profile updated successfully!');
+  document.getElementById("bio").textContent =
+    showValue(data.bio);
+
+  const avatar = document.getElementById("avatar");
+  avatar.src = data.photoURL || 
+    "https://placehold.co/200x200/171b35/00eaff?text=AY";
+
+  const ids = {
+    music: "music",
+    gaming: "gaming",
+    travel: "travel",
+    friends: "friends",
+    interests: "interests",
+    achievements: "achievements"
+  };
+
+  Object.entries(ids).forEach(([key, id]) => {
+    document.getElementById(id).textContent =
+      showValue(data[key]) || defaults[key] || "";
+  });
 }
 
-function shareProfile(){
- if(navigator.share){
-  navigator.share({title:'My AY Media Profile',url:location.href});
- }else{
-  navigator.clipboard.writeText(location.href);
-  alert('Profile link copied!');
- }
+async function loadProfile() {
+  const params = new URLSearchParams(location.search);
+  const requestedUid = params.get("uid");
+
+  profileOwner = requestedUid || currentUser.uid;
+
+  const ref = doc(db, "users", profileOwner);
+  const snapshot = await getDoc(ref);
+
+  if (!snapshot.exists()) {
+    if (profileOwner === currentUser.uid) {
+      const data = await ensureProfile(currentUser);
+      renderProfile(data);
+      return;
+    }
+
+    alert("This profile does not exist.");
+    return;
+  }
+
+  renderProfile(snapshot.data());
+
+  const isOwner = profileOwner === currentUser.uid;
+
+  document.querySelectorAll(".actions button").forEach(button => {
+    if (button.textContent.includes("Edit Profile")) {
+      button.style.display = isOwner ? "" : "none";
+    }
+  });
 }
 
-function musicMessage(){
- alert('Your music player will be connected in the next update.');
+function openEdit() {
+  if (profileOwner !== currentUser.uid) return;
+
+  fields.forEach(key => {
+    const value = profileData[mapping[key]];
+    document.getElementById("edit" + key).value =
+      showValue(value);
+  });
+
+  document.getElementById("editModal").style.display = "flex";
 }
 
-loadProfile();
+function closeEdit() {
+  document.getElementById("editModal").style.display = "none";
+}
+
+async function saveProfile() {
+  if (profileOwner !== currentUser.uid) return;
+
+  const data = {};
+
+  fields.forEach(key => {
+    data[mapping[key]] =
+      document.getElementById("edit" + key).value.trim();
+  });
+
+  if (data.photoURL &&
+      !/^https?:\/\//i.test(data.photoURL)) {
+    alert("Please enter a valid image URL.");
+    return;
+  }
+
+  if (!data.name || !data.username) {
+    alert("Name and username are required.");
+    return;
+  }
+
+  try {
+    const ref = doc(db, "users", currentUser.uid);
+
+    await updateDoc(ref, {
+      ...data,
+      updatedAt: serverTimestamp()
+    });
+
+    profileData = { ...profileData, ...data };
+
+    renderProfile(profileData);
+    closeEdit();
+
+    alert("AY Media Profile saved successfully!");
+
+  } catch (error) {
+    console.error(error);
+    alert("Profile save failed: " + error.message);
+  }
+}
+
+async function shareProfile() {
+  const url = new URL(location.href);
+  url.searchParams.set("uid", profileOwner);
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: "My AY Media Profile",
+        url: url.href
+      });
+    } else {
+      await navigator.clipboard.writeText(url.href);
+      alert("Profile link copied!");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Could not share profile. Please copy this link: " + url.href);
+    }
+  }
+}
+
+function musicMessage() {
+  alert("Music player will be connected in a future update.");
+}
+
+window.openEdit = openEdit;
+window.closeEdit = closeEdit;
+window.saveProfile = saveProfile;
+window.shareProfile = shareProfile;
+window.musicMessage = musicMessage;
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    alert("Please log in to AY Media first.");
+    location.href = "index.html";
+    return;
+  }
+
+  currentUser = user;
+
+  try {
+    await loadProfile();
+  } catch (error) {
+    console.error(error);
+    alert("Could not load profile: " + error.message);
+  }
+});
 </script>
+
 
 </body>
 </html>
